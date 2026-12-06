@@ -1,0 +1,38 @@
+
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Downloaded biomedical documents
+data/raw/**/*.pdf
+data/raw/**/*.xml
+data/raw/**/*.tar.gz
+
+# Processed documents and generated indexes
+data/processed/
+data/vector_db/
+
+# Logs and temporary files
+logs/
+*.log
+*.tmp
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
