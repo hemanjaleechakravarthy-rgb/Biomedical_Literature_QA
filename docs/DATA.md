@@ -85,15 +85,10 @@ Licence information and its verification date will be recorded for every selecte
 ## 6. Document Storage and Processing
 
 | Directory | Purpose |
-
 |---|---|
-
 | `data/raw/pdfs/` | Original downloaded PDFs |
-
 | `data/raw/metadata/` | Source, licence and acquisition metadata |
-
 | `data/processed/` | Extracted and cleaned text |
-
 | `data/vector_db/` | Generated retrieval indexes |
 
 Original documents will be preserved wherever permitted. Extracted passages will retain source identifiers for traceability.
