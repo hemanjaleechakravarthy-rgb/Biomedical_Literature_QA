@@ -115,3 +115,31 @@ Currently in the project charter, data-source and repository setup stage. Corpus
 - `docs/CHARTER.md` – Project charter
 
 - `docs/DATA.md` – Data sources and licensing policy
+
+
+
+## Team Members and Responsibilities
+
+### Member 1 – Retrieval Engineer (Project Lead)
+- PMC Open Access literature collection and article selection.
+- Article licence verification and documentation.
+- Corpus profiling and metadata management.
+- Document ingestion and preprocessing.
+- Biomedical embeddings and retrieval implementation.
+- BM25 and dense retrieval integration.
+- Retrieval performance evaluation.
+
+### Member 2 – Agentic Engineer
+- Project charter and architecture planning.
+- Cost estimation and ADR documentation.
+- Repository structure and project configuration.
+- Knowledge graph design and implementation.
+- LangGraph agent workflow development.
+- Answer generation and evidence verification.
+- Agentic workflow evaluation.
+
+### Joint Responsibilities
+- System integration and testing.
+- Overall performance evaluation.
+- Documentation and progress tracking.
+- Final demonstration and project presentation.
