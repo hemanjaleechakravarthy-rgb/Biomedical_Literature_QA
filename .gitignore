@@ -43,3 +43,8 @@ data/raw/metadata/*
 !data/raw/metadata/t2dm_download_failures.csv
 !data/raw/metadata/t2dm_retraction_relationships.csv
 !data/raw/metadata/t2dm_retraction_audit.csv
+# Downloaded model weights and Hugging Face cache
+models/
+
+# Temporary inspection and local experiment files
+0

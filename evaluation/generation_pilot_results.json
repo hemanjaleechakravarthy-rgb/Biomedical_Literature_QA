@@ -1,0 +1,137 @@
+{
+    "evaluation_name": "Biomedical Literature QA Generation Pilot",
+    "evaluation_date_utc": "2026-12-27T11:20:35.279883+00:00",
+    "question_count": 3,
+    "generation_method_counts": {
+        "EXTRACTIVE_FALLBACK": 3
+    },
+    "records": [
+        {
+            "question_id": "GEN_Q001",
+            "question": "What causes beta-cell dysfunction in type 2 diabetes?",
+            "retrieved_chunks": 5,
+            "retrieved_sources": [
+                "PMC11036452",
+                "PMC6312530",
+                "PMC8168466",
+                "PMC7460550"
+            ],
+            "answer": "Retrieved evidence relevant to the question indicates:\nelevated plasma glucose levels continue because there is inadequate glucose sensing to trigger insulin release, which leads to beta cell failure. [PMC11036452]\nbeta cell dysfunction, impaired insulin secretion, and increased insulin resistance cause the chronic dysregulation of the hyperglycemia state and are critical in pathophysiological determinants of the disease ’ s progression and pathogenesis [ 6, 7 ]. [PMC7460550]\nconsequently, beta cells adapt to insulin resistance by secreting excessive amounts of insulin, which eventually results in the failure of β - cells [ 3 ]. [PMC11036452]",
+            "citations": [
+                "PMC11036452",
+                "PMC7460550"
+            ],
+            "unsupported_citations": [],
+            "generation_method": "EXTRACTIVE_FALLBACK",
+            "answer_word_count": 93,
+            "latency_seconds": 57.235
+        },
+        {
+            "question_id": "GEN_Q002",
+            "question": "How does insulin resistance contribute to type 2 diabetes?",
+            "retrieved_chunks": 5,
+            "retrieved_sources": [
+                "PMC11920264",
+                "PMC11070180",
+                "PMC11036452",
+                "PMC11207159",
+                "PMC5828177"
+            ],
+            "answer": "Retrieved evidence relevant to the question indicates:\ntype 2 diabetes has the characteristics of chronic hyperglycemia and dyslipidemia caused by insulin resistance of the peripheral tissues and impaired insulin secretion from the pancreas, which is difficult to cure [ 3, 4 ]. [PMC5828177]\nkey contributors include obesity as a major risk factor, physical inactivity, sedentary lifestyles that can contribute to insulin resistance, and diet, particularly high consumption of sugary foods, refined carbohydrates, and saturated fats, which may increase the risk [ 10, 11 ]. [PMC11920264]\ninitially, there is a state of insulin resistance that causes impaired glucose tolerance. [PMC11070180]",
+            "citations": [
+                "PMC5828177",
+                "PMC11920264",
+                "PMC11070180"
+            ],
+            "unsupported_citations": [],
+            "generation_method": "EXTRACTIVE_FALLBACK",
+            "answer_word_count": 99,
+            "latency_seconds": 45.248
+        },
+        {
+            "question_id": "GEN_Q003",
+            "question": "What role does inflammation play in type 2 diabetes?",
+            "retrieved_chunks": 5,
+            "retrieved_sources": [
+                "PMC4728860",
+                "PMC4755180",
+                "PMC12105644",
+                "PMC5105292",
+                "PMC5828177"
+            ],
+            "answer": "Retrieved evidence relevant to the question indicates:\nthe inflammatory pathway is likely to involve endothelial dysfunction and oxidative stress, and markers of these processes have been related to depression [ 63 – 66 ] and are known risk markers for type 2 diabetes [ 67, 68 ]. [PMC4728860]\nabnormal activation in the inflammation pathway often leads to elevated expression of a variety of inflammatory factors that switch on insulin resistance phenotype, which is essential for t2dm progression [PMC5828177]",
+            "citations": [
+                "PMC4728860",
+                "PMC5828177"
+            ],
+            "unsupported_citations": [],
+            "generation_method": "EXTRACTIVE_FALLBACK",
+            "answer_word_count": 78,
+            "latency_seconds": 45.094
+        }
+    ],
+    "automated_quality_summary": {
+        "total_questions": 3,
+        "fallback_count": 3,
+        "fallback_rate_percent": 100.0,
+        "average_latency_seconds": 49.192,
+        "structural_checks_passed": 3,
+        "questions_with_warnings": 0
+    },
+    "automated_quality_records": [
+        {
+            "question_id": "GEN_Q001",
+            "checks": {
+                "answer_present": true,
+                "citation_present": true,
+                "citations_match_retrieved_sources": true,
+                "answer_citations_match_metadata": true,
+                "no_unsupported_citations": true,
+                "generation_method_recorded": true,
+                "latency_recorded": true
+            },
+            "structural_checks_passed": true,
+            "evidence_sentence_count": 3,
+            "answer_word_count": 93,
+            "latency_seconds": 57.235,
+            "generation_method": "EXTRACTIVE_FALLBACK",
+            "warnings": []
+        },
+        {
+            "question_id": "GEN_Q002",
+            "checks": {
+                "answer_present": true,
+                "citation_present": true,
+                "citations_match_retrieved_sources": true,
+                "answer_citations_match_metadata": true,
+                "no_unsupported_citations": true,
+                "generation_method_recorded": true,
+                "latency_recorded": true
+            },
+            "structural_checks_passed": true,
+            "evidence_sentence_count": 3,
+            "answer_word_count": 99,
+            "latency_seconds": 45.248,
+            "generation_method": "EXTRACTIVE_FALLBACK",
+            "warnings": []
+        },
+        {
+            "question_id": "GEN_Q003",
+            "checks": {
+                "answer_present": true,
+                "citation_present": true,
+                "citations_match_retrieved_sources": true,
+                "answer_citations_match_metadata": true,
+                "no_unsupported_citations": true,
+                "generation_method_recorded": true,
+                "latency_recorded": true
+            },
+            "structural_checks_passed": true,
+            "evidence_sentence_count": 2,
+            "answer_word_count": 78,
+            "latency_seconds": 45.094,
+            "generation_method": "EXTRACTIVE_FALLBACK",
+            "warnings": []
+        }
+    ]
+}

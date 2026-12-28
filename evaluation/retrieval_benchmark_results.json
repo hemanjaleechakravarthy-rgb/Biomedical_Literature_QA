@@ -1,0 +1,1061 @@
+{
+  "project": "Biomedical Literature Question Answering",
+  "domain": "Type 2 Diabetes Mellitus",
+  "corpus_chunks": 21885,
+  "questions_in_dataset": 29,
+  "questions_evaluated": 29,
+  "questions_skipped": 0,
+  "retrieval_candidate_k": 20,
+  "rrf_constant": 60,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "metrics": {
+    "Dense": {
+      "Recall@5": 0.6379310344827587,
+      "Recall@10": 0.6724137931034483,
+      "MRR": 0.4155751955954796,
+      "nDCG@5": 0.44613857793644585,
+      "nDCG@10": 0.4598561228056099
+    },
+    "BM25": {
+      "Recall@5": 0.6206896551724138,
+      "Recall@10": 0.6724137931034483,
+      "MRR": 0.4751175548589342,
+      "nDCG@5": 0.4777191411334197,
+      "nDCG@10": 0.4972834927763658
+    },
+    "Hybrid": {
+      "Recall@5": 0.6551724137931034,
+      "Recall@10": 0.7586206896551724,
+      "MRR": 0.5010959347166244,
+      "nDCG@5": 0.5050118368325605,
+      "nDCG@10": 0.5406007066450714
+    },
+    "Hybrid_Reranker": {
+      "Recall@5": 0.6896551724137931,
+      "Recall@10": 0.7672413793103449,
+      "MRR": 0.553658267020336,
+      "nDCG@5": 0.55873907598545,
+      "nDCG@10": 0.588100129562237
+    }
+  },
+  "skipped_questions": [],
+  "per_question_results": [
+    {
+      "question_id": "Q001",
+      "question": "How does plantamajoside affect pancreatic beta-cell viability under high glucose and palmitic acid stress?",
+      "relevant_chunk_count": 1,
+      "retrieval": {
+        "Dense": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 0.0,
+          "nDCG@10": 0.0,
+          "MRR": 0.0
+        },
+        "BM25": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.43067655807339306,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.43067655807339306,
+          "MRR": 0.25
+        },
+        "Hybrid": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.31546487678572877,
+          "MRR": 0.125
+        },
+        "Hybrid_Reranker": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.43067655807339306,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.43067655807339306,
+          "MRR": 0.25
+        }
+      }
+    },
+    {
+      "question_id": "Q002",
+      "question": "How can chronic hyperglycemia reduce insulin secretion from pancreatic beta cells?",
+      "relevant_chunk_count": 1,
+      "retrieval": {
+        "Dense": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.43067655807339306,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.43067655807339306,
+          "MRR": 0.25
+        },
+        "BM25": {
+          "Recall@5": 1.0,
+          "nDCG@5": 1.0,
+          "Recall@10": 1.0,
+          "nDCG@10": 1.0,
+          "MRR": 1.0
+        },
+        "Hybrid": {
+          "Recall@5": 1.0,
+          "nDCG@5": 1.0,
+          "Recall@10": 1.0,
+          "nDCG@10": 1.0,
+          "MRR": 1.0
+        },
+        "Hybrid_Reranker": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.6309297535714575,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.6309297535714575,
+          "MRR": 0.5
+        }
+      }
+    },
+    {
+      "question_id": "Q003",
+      "question": "How do pancreatic beta cells initially compensate for insulin resistance, and what happens when compensation fails?",
+      "relevant_chunk_count": 1,
+      "retrieval": {
+        "Dense": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.6309297535714575,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.6309297535714575,
+          "MRR": 0.5
+        },
+        "BM25": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 0.0,
+          "nDCG@10": 0.0,
+          "MRR": 0.09090909090909091
+        },
+        "Hybrid": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.6309297535714575,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.6309297535714575,
+          "MRR": 0.5
+        },
+        "Hybrid_Reranker": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.43067655807339306,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.43067655807339306,
+          "MRR": 0.25
+        }
+      }
+    },
+    {
+      "question_id": "Q004",
+      "question": "Which cellular sources of reactive oxygen species contribute to pancreatic beta-cell dysfunction?",
+      "relevant_chunk_count": 1,
+      "retrieval": {
+        "Dense": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 0.0,
+          "nDCG@10": 0.0,
+          "MRR": 0.0
+        },
+        "BM25": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.31546487678572877,
+          "MRR": 0.125
+        },
+        "Hybrid": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 0.0,
+          "nDCG@10": 0.0,
+          "MRR": 0.07142857142857142
+        },
+        "Hybrid_Reranker": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.3562071871080222,
+          "MRR": 0.16666666666666666
+        }
+      }
+    },
+    {
+      "question_id": "Q005",
+      "question": "What is the main defect responsible for skeletal muscle insulin resistance?",
+      "relevant_chunk_count": 1,
+      "retrieval": {
+        "Dense": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.38685280723454163,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.38685280723454163,
+          "MRR": 0.2
+        },
+        "BM25": {
+          "Recall@5": 1.0,
+          "nDCG@5": 1.0,
+          "Recall@10": 1.0,
+          "nDCG@10": 1.0,
+          "MRR": 1.0
+        },
+        "Hybrid": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.6309297535714575,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.6309297535714575,
+          "MRR": 0.5
+        },
+        "Hybrid_Reranker": {
+          "Recall@5": 1.0,
+          "nDCG@5": 1.0,
+          "Recall@10": 1.0,
+          "nDCG@10": 1.0,
+          "MRR": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q006",
+      "question": "What is HOMA-IR, and why can the triglyceride-to-HDL cholesterol ratio be useful?",
+      "relevant_chunk_count": 1,
+      "retrieval": {
+        "Dense": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 0.0,
+          "nDCG@10": 0.0,
+          "MRR": 0.0
+        },
+        "BM25": {
+          "Recall@5": 1.0,
+          "nDCG@5": 1.0,
+          "Recall@10": 1.0,
+          "nDCG@10": 1.0,
+          "MRR": 1.0
+        },
+        "Hybrid": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.43067655807339306,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.43067655807339306,
+          "MRR": 0.25
+        },
+        "Hybrid_Reranker": {
+          "Recall@5": 1.0,
+          "nDCG@5": 1.0,
+          "Recall@10": 1.0,
+          "nDCG@10": 1.0,
+          "MRR": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q007",
+      "question": "How can increased fatty acid flux contribute to skeletal muscle insulin resistance?",
+      "relevant_chunk_count": 1,
+      "retrieval": {
+        "Dense": {
+          "Recall@5": 1.0,
+          "nDCG@5": 1.0,
+          "Recall@10": 1.0,
+          "nDCG@10": 1.0,
+          "MRR": 1.0
+        },
+        "BM25": {
+          "Recall@5": 1.0,
+          "nDCG@5": 1.0,
+          "Recall@10": 1.0,
+          "nDCG@10": 1.0,
+          "MRR": 1.0
+        },
+        "Hybrid": {
+          "Recall@5": 1.0,
+          "nDCG@5": 1.0,
+          "Recall@10": 1.0,
+          "nDCG@10": 1.0,
+          "MRR": 1.0
+        },
+        "Hybrid_Reranker": {
+          "Recall@5": 1.0,
+          "nDCG@5": 1.0,
+          "Recall@10": 1.0,
+          "nDCG@10": 1.0,
+          "MRR": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q008",
+      "question": "How does oxidative stress contribute to cellular damage and inflammation in type 2 diabetes?",
+      "relevant_chunk_count": 1,
+      "retrieval": {
+        "Dense": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 0.0,
+          "nDCG@10": 0.0,
+          "MRR": 0.0
+        },
+        "BM25": {
+          "Recall@5": 1.0,
+          "nDCG@5": 1.0,
+          "Recall@10": 1.0,
+          "nDCG@10": 1.0,
+          "MRR": 1.0
+        },
+        "Hybrid": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.38685280723454163,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.38685280723454163,
+          "MRR": 0.2
+        },
+        "Hybrid_Reranker": {
+          "Recall@5": 1.0,
+          "nDCG@5": 1.0,
+          "Recall@10": 1.0,
+          "nDCG@10": 1.0,
+          "MRR": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q009",
+      "question": "How can overactivation of the cGAS-STING pathway contribute to inflammation in type 2 diabetes?",
+      "relevant_chunk_count": 1,
+      "retrieval": {
+        "Dense": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.5,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.5,
+          "MRR": 0.3333333333333333
+        },
+        "BM25": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.43067655807339306,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.43067655807339306,
+          "MRR": 0.25
+        },
+        "Hybrid": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.43067655807339306,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.43067655807339306,
+          "MRR": 0.25
+        },
+        "Hybrid_Reranker": {
+          "Recall@5": 1.0,
+          "nDCG@5": 1.0,
+          "Recall@10": 1.0,
+          "nDCG@10": 1.0,
+          "MRR": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q010",
+      "question": "How can long-term hyperglycemia contribute to diabetic nephropathy?",
+      "relevant_chunk_count": 1,
+      "retrieval": {
+        "Dense": {
+          "Recall@5": 1.0,
+          "nDCG@5": 1.0,
+          "Recall@10": 1.0,
+          "nDCG@10": 1.0,
+          "MRR": 1.0
+        },
+        "BM25": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.5,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.5,
+          "MRR": 0.3333333333333333
+        },
+        "Hybrid": {
+          "Recall@5": 1.0,
+          "nDCG@5": 1.0,
+          "Recall@10": 1.0,
+          "nDCG@10": 1.0,
+          "MRR": 1.0
+        },
+        "Hybrid_Reranker": {
+          "Recall@5": 1.0,
+          "nDCG@5": 1.0,
+          "Recall@10": 1.0,
+          "nDCG@10": 1.0,
+          "MRR": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q011",
+      "question": "Which clinical features are used to identify and classify diabetic retinopathy?",
+      "relevant_chunk_count": 1,
+      "retrieval": {
+        "Dense": {
+          "Recall@5": 1.0,
+          "nDCG@5": 1.0,
+          "Recall@10": 1.0,
+          "nDCG@10": 1.0,
+          "MRR": 1.0
+        },
+        "BM25": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 0.0,
+          "nDCG@10": 0.0,
+          "MRR": 0.0
+        },
+        "Hybrid": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.6309297535714575,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.6309297535714575,
+          "MRR": 0.5
+        },
+        "Hybrid_Reranker": {
+          "Recall@5": 1.0,
+          "nDCG@5": 1.0,
+          "Recall@10": 1.0,
+          "nDCG@10": 1.0,
+          "MRR": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q012",
+      "question": "How do DNA methylation and histone acetylation regulate gene expression?",
+      "relevant_chunk_count": 1,
+      "retrieval": {
+        "Dense": {
+          "Recall@5": 1.0,
+          "nDCG@5": 1.0,
+          "Recall@10": 1.0,
+          "nDCG@10": 1.0,
+          "MRR": 1.0
+        },
+        "BM25": {
+          "Recall@5": 1.0,
+          "nDCG@5": 1.0,
+          "Recall@10": 1.0,
+          "nDCG@10": 1.0,
+          "MRR": 1.0
+        },
+        "Hybrid": {
+          "Recall@5": 1.0,
+          "nDCG@5": 1.0,
+          "Recall@10": 1.0,
+          "nDCG@10": 1.0,
+          "MRR": 1.0
+        },
+        "Hybrid_Reranker": {
+          "Recall@5": 1.0,
+          "nDCG@5": 1.0,
+          "Recall@10": 1.0,
+          "nDCG@10": 1.0,
+          "MRR": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q013",
+      "question": "How are hepatic insulin resistance and non-alcoholic fatty liver disease related?",
+      "relevant_chunk_count": 1,
+      "retrieval": {
+        "Dense": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 0.0,
+          "nDCG@10": 0.0,
+          "MRR": 0.0
+        },
+        "BM25": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 0.0,
+          "nDCG@10": 0.0,
+          "MRR": 0.0
+        },
+        "Hybrid": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 0.0,
+          "nDCG@10": 0.0,
+          "MRR": 0.0
+        },
+        "Hybrid_Reranker": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 0.0,
+          "nDCG@10": 0.0,
+          "MRR": 0.0
+        }
+      }
+    },
+    {
+      "question_id": "Q014",
+      "question": "How can oxidative stress and endoplasmic reticulum stress contribute to pancreatic beta-cell damage in type 2 diabetes?",
+      "relevant_chunk_count": 1,
+      "retrieval": {
+        "Dense": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.6309297535714575,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.6309297535714575,
+          "MRR": 0.5
+        },
+        "BM25": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.5,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.5,
+          "MRR": 0.3333333333333333
+        },
+        "Hybrid": {
+          "Recall@5": 1.0,
+          "nDCG@5": 1.0,
+          "Recall@10": 1.0,
+          "nDCG@10": 1.0,
+          "MRR": 1.0
+        },
+        "Hybrid_Reranker": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.6309297535714575,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.6309297535714575,
+          "MRR": 0.5
+        }
+      }
+    },
+    {
+      "question_id": "Q015",
+      "question": "How can advanced glycation end products promote inflammation, and what anti-inflammatory effects were observed with flaxseed oil in diabetic rats?",
+      "relevant_chunk_count": 1,
+      "retrieval": {
+        "Dense": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.43067655807339306,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.43067655807339306,
+          "MRR": 0.25
+        },
+        "BM25": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 0.0,
+          "nDCG@10": 0.0,
+          "MRR": 0.0
+        },
+        "Hybrid": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.2890648263178879,
+          "MRR": 0.1
+        },
+        "Hybrid_Reranker": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 0.0,
+          "nDCG@10": 0.0,
+          "MRR": 0.07692307692307693
+        }
+      }
+    },
+    {
+      "question_id": "Q016",
+      "question": "How does NADPH oxidase-related superoxide production contribute to diabetic kidney injury?",
+      "relevant_chunk_count": 1,
+      "retrieval": {
+        "Dense": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.38685280723454163,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.38685280723454163,
+          "MRR": 0.2
+        },
+        "BM25": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 0.0,
+          "nDCG@10": 0.0,
+          "MRR": 0.0
+        },
+        "Hybrid": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 0.0,
+          "nDCG@10": 0.0,
+          "MRR": 0.09090909090909091
+        },
+        "Hybrid_Reranker": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.6309297535714575,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.6309297535714575,
+          "MRR": 0.5
+        }
+      }
+    },
+    {
+      "question_id": "Q017",
+      "question": "How are obesity, hypertension, dyslipidemia, and elevated glucose levels related to cardiovascular risk in people with T2DM?",
+      "relevant_chunk_count": 2,
+      "retrieval": {
+        "Dense": {
+          "Recall@5": 0.5,
+          "nDCG@5": 0.3065735963827292,
+          "Recall@10": 0.5,
+          "nDCG@10": 0.3065735963827292,
+          "MRR": 0.3333333333333333
+        },
+        "BM25": {
+          "Recall@5": 0.5,
+          "nDCG@5": 0.6131471927654584,
+          "Recall@10": 0.5,
+          "nDCG@10": 0.6131471927654584,
+          "MRR": 1.0
+        },
+        "Hybrid": {
+          "Recall@5": 0.5,
+          "nDCG@5": 0.6131471927654584,
+          "Recall@10": 0.5,
+          "nDCG@10": 0.6131471927654584,
+          "MRR": 1.0
+        },
+        "Hybrid_Reranker": {
+          "Recall@5": 0.5,
+          "nDCG@5": 0.6131471927654584,
+          "Recall@10": 0.5,
+          "nDCG@10": 0.6131471927654584,
+          "MRR": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q018",
+      "question": "What associations were reported between neutrophil-to-lymphocyte ratio, monocyte-to-lymphocyte ratio, and indicators of diabetic kidney disease?",
+      "relevant_chunk_count": 2,
+      "retrieval": {
+        "Dense": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 0.0,
+          "nDCG@10": 0.0,
+          "MRR": 0.0
+        },
+        "BM25": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 0.0,
+          "nDCG@10": 0.0,
+          "MRR": 0.0
+        },
+        "Hybrid": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 0.0,
+          "nDCG@10": 0.0,
+          "MRR": 0.0
+        },
+        "Hybrid_Reranker": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 0.0,
+          "nDCG@10": 0.0,
+          "MRR": 0.0
+        }
+      }
+    },
+    {
+      "question_id": "Q019",
+      "question": "What changes in HbA1c were reported after metformin therapy in pediatric patients with type 2 diabetes at 24 and 52 weeks?",
+      "relevant_chunk_count": 2,
+      "retrieval": {
+        "Dense": {
+          "Recall@5": 0.5,
+          "nDCG@5": 0.23719771276929622,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.430624116386567,
+          "MRR": 0.2
+        },
+        "BM25": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.8503449055347546,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.8503449055347546,
+          "MRR": 1.0
+        },
+        "Hybrid": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.6240505200038379,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.6240505200038379,
+          "MRR": 0.5
+        },
+        "Hybrid_Reranker": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.8772153153380493,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.8772153153380493,
+          "MRR": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q020",
+      "question": "What did the Mendelian randomization analysis report about the relationship between higher body mass index and type 2 diabetes risk?",
+      "relevant_chunk_count": 1,
+      "retrieval": {
+        "Dense": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 0.0,
+          "nDCG@10": 0.0,
+          "MRR": 0.0
+        },
+        "BM25": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 0.0,
+          "nDCG@10": 0.0,
+          "MRR": 0.0
+        },
+        "Hybrid": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 0.0,
+          "nDCG@10": 0.0,
+          "MRR": 0.0
+        },
+        "Hybrid_Reranker": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 0.0,
+          "nDCG@10": 0.0,
+          "MRR": 0.0
+        }
+      }
+    },
+    {
+      "question_id": "Q021",
+      "question": "How are histone modifications and microRNA markers associated with cardiovascular disease in patients with T2DM?",
+      "relevant_chunk_count": 1,
+      "retrieval": {
+        "Dense": {
+          "Recall@5": 1.0,
+          "nDCG@5": 1.0,
+          "Recall@10": 1.0,
+          "nDCG@10": 1.0,
+          "MRR": 1.0
+        },
+        "BM25": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.6309297535714575,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.6309297535714575,
+          "MRR": 0.5
+        },
+        "Hybrid": {
+          "Recall@5": 1.0,
+          "nDCG@5": 1.0,
+          "Recall@10": 1.0,
+          "nDCG@10": 1.0,
+          "MRR": 1.0
+        },
+        "Hybrid_Reranker": {
+          "Recall@5": 1.0,
+          "nDCG@5": 1.0,
+          "Recall@10": 1.0,
+          "nDCG@10": 1.0,
+          "MRR": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q022",
+      "question": "How is DNA methylation implicated in the development of diabetic retinopathy?",
+      "relevant_chunk_count": 1,
+      "retrieval": {
+        "Dense": {
+          "Recall@5": 1.0,
+          "nDCG@5": 1.0,
+          "Recall@10": 1.0,
+          "nDCG@10": 1.0,
+          "MRR": 1.0
+        },
+        "BM25": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.6309297535714575,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.6309297535714575,
+          "MRR": 0.5
+        },
+        "Hybrid": {
+          "Recall@5": 1.0,
+          "nDCG@5": 1.0,
+          "Recall@10": 1.0,
+          "nDCG@10": 1.0,
+          "MRR": 1.0
+        },
+        "Hybrid_Reranker": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.5,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.5,
+          "MRR": 0.3333333333333333
+        }
+      }
+    },
+    {
+      "question_id": "Q027",
+      "question": "In the study's comparison of patients with prediabetes and T2DM, what diagnostic performance did serum lncRNA RP4-605O3.4 show?",
+      "relevant_chunk_count": 2,
+      "retrieval": {
+        "Dense": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 0.5,
+          "nDCG@10": 0.20438239758848611,
+          "MRR": 0.14285714285714285
+        },
+        "BM25": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 0.0,
+          "nDCG@10": 0.0,
+          "MRR": 0.0625
+        },
+        "Hybrid": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 0.5,
+          "nDCG@10": 0.18457569677956817,
+          "MRR": 0.1111111111111111
+        },
+        "Hybrid_Reranker": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 0.0,
+          "nDCG@10": 0.0,
+          "MRR": 0.0625
+        }
+      }
+    },
+    {
+      "question_id": "Q023",
+      "question": "How did ertugliflozin affect the progression of albuminuria in patients with type 2 diabetes?",
+      "relevant_chunk_count": 1,
+      "retrieval": {
+        "Dense": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.43067655807339306,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.43067655807339306,
+          "MRR": 0.25
+        },
+        "BM25": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.6309297535714575,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.6309297535714575,
+          "MRR": 0.5
+        },
+        "Hybrid": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.6309297535714575,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.6309297535714575,
+          "MRR": 0.5
+        },
+        "Hybrid_Reranker": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.3562071871080222,
+          "MRR": 0.16666666666666666
+        }
+      }
+    },
+    {
+      "question_id": "Q024",
+      "question": "What effect did ertugliflozin have on the regression of albuminuria in patients with type 2 diabetes?",
+      "relevant_chunk_count": 1,
+      "retrieval": {
+        "Dense": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.5,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.5,
+          "MRR": 0.3333333333333333
+        },
+        "BM25": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.6309297535714575,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.6309297535714575,
+          "MRR": 0.5
+        },
+        "Hybrid": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.5,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.5,
+          "MRR": 0.3333333333333333
+        },
+        "Hybrid_Reranker": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.43067655807339306,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.43067655807339306,
+          "MRR": 0.25
+        }
+      }
+    },
+    {
+      "question_id": "Q025",
+      "question": "In patients with type 2 diabetes and coronary artery disease, how did IL-6 and uric acid levels differ between the study's newly diagnosed and five-year groups?",
+      "relevant_chunk_count": 4,
+      "retrieval": {
+        "Dense": {
+          "Recall@5": 0.5,
+          "nDCG@5": 0.5585075862632192,
+          "Recall@10": 0.5,
+          "nDCG@10": 0.5585075862632192,
+          "MRR": 1.0
+        },
+        "BM25": {
+          "Recall@5": 0.5,
+          "nDCG@5": 0.5855700749881525,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.8374713958478633,
+          "MRR": 1.0
+        },
+        "Hybrid": {
+          "Recall@5": 0.5,
+          "nDCG@5": 0.5855700749881525,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.8285418996677884,
+          "MRR": 1.0
+        },
+        "Hybrid_Reranker": {
+          "Recall@5": 0.5,
+          "nDCG@5": 0.3973220069685352,
+          "Recall@10": 0.75,
+          "nDCG@10": 0.5363781864793108,
+          "MRR": 0.5
+        }
+      }
+    },
+    {
+      "question_id": "Q026",
+      "question": "What associations did the study report between PPARG genetic variants and periodontitis in people with type 2 diabetes?",
+      "relevant_chunk_count": 1,
+      "retrieval": {
+        "Dense": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 0.0,
+          "nDCG@10": 0.0,
+          "MRR": 0.058823529411764705
+        },
+        "BM25": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 0.0,
+          "nDCG@10": 0.0,
+          "MRR": 0.0
+        },
+        "Hybrid": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 0.0,
+          "nDCG@10": 0.0,
+          "MRR": 0.0
+        },
+        "Hybrid_Reranker": {
+          "Recall@5": 0.0,
+          "nDCG@5": 0.0,
+          "Recall@10": 0.0,
+          "nDCG@10": 0.0,
+          "MRR": 0.0
+        }
+      }
+    },
+    {
+      "question_id": "Q028",
+      "question": "How did the combination of moderate or severe obesity and cognitive decline affect CKD progression risk in patients with type 2 diabetes?",
+      "relevant_chunk_count": 2,
+      "retrieval": {
+        "Dense": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.8772153153380493,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.8772153153380493,
+          "MRR": 1.0
+        },
+        "BM25": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.9197207891481876,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.9197207891481876,
+          "MRR": 1.0
+        },
+        "Hybrid": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.9197207891481876,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.9197207891481876,
+          "MRR": 1.0
+        },
+        "Hybrid_Reranker": {
+          "Recall@5": 1.0,
+          "nDCG@5": 1.0,
+          "Recall@10": 1.0,
+          "nDCG@10": 1.0,
+          "MRR": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q029",
+      "question": "What individual associations did moderate or severe obesity and cognitive decline show with CKD progression risk in patients with type 2 diabetes?",
+      "relevant_chunk_count": 1,
+      "retrieval": {
+        "Dense": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.6309297535714575,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.6309297535714575,
+          "MRR": 0.5
+        },
+        "BM25": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.5,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.5,
+          "MRR": 0.3333333333333333
+        },
+        "Hybrid": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.6309297535714575,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.6309297535714575,
+          "MRR": 0.5
+        },
+        "Hybrid_Reranker": {
+          "Recall@5": 1.0,
+          "nDCG@5": 0.6309297535714575,
+          "Recall@10": 1.0,
+          "nDCG@10": 0.6309297535714575,
+          "MRR": 0.5
+        }
+      }
+    }
+  ],
+  "elapsed_seconds": 52.92
+}

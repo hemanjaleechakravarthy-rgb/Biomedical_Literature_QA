@@ -1,0 +1,30 @@
+{
+  "project": "Biomedical Literature Question Answering",
+  "domain": "Type 2 Diabetes Mellitus",
+  "status": "SUCCESS",
+  "input_counts": {
+    "articles": 500,
+    "chunks": 21885,
+    "evidence": 370
+  },
+  "node_counts": {
+    "ARTICLE": 500,
+    "CHUNK": 21885,
+    "TOPIC": 8,
+    "EVIDENCE": 370
+  },
+  "relationship_counts": {
+    "HAS_CHUNK": 21885,
+    "HAS_EVIDENCE": 370,
+    "SUPPORTED_BY": 370,
+    "BELONGS_TO_TOPIC": 370
+  },
+  "total_nodes": 22763,
+  "total_relationships": 22995,
+  "missing_article_references": 0,
+  "missing_chunk_references": 0,
+  "outputs": [
+    "data\\knowledge_graph\\biomedical_kg.graphml",
+    "data\\knowledge_graph\\biomedical_kg.json"
+  ]
+}

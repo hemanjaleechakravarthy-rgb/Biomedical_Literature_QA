@@ -1,0 +1,18 @@
+{
+  "original_nodes": 22763,
+  "original_relationships": 22995,
+  "entity_nodes_added": 28,
+  "mentions_relationships_added": 208,
+  "final_nodes": 22791,
+  "final_relationships": 23203,
+  "unique_entities": 28,
+  "unique_evidence_entity_pairs": 208,
+  "review_status_counts_for_mentions": {
+    "PENDING_SCIENTIFIC_REVIEW": 174,
+    "SCIENTIFICALLY_REVIEWED": 34
+  },
+  "biological_relationships_created": 0,
+  "scientific_validation_claimed": false,
+  "original_graph_preserved": true,
+  "validation": "PASSED"
+}

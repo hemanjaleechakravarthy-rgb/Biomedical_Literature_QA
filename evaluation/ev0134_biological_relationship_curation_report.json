@@ -1,0 +1,44 @@
+{
+  "project": "Biomedical Literature Question Answering",
+  "domain": "Type 2 Diabetes Mellitus",
+  "source_evidence_id": "EV_0134",
+  "source_pmcid": "PMC10294783",
+  "curation_timestamp_utc": "2026-12-28T09:51:11.923955+00:00",
+  "total_nodes": 22797,
+  "total_relationships": 23210,
+  "ev0134_relationship_count": 4,
+  "curated_relationships": [
+    {
+      "source": "ENTITY:Tryptophan",
+      "relationship": "ASSOCIATED_WITH",
+      "target": "ENTITY:Diabetic Kidney Disease",
+      "finding_type": "DISCRIMINATORY_METABOLITE",
+      "sample_compartment": "NOT_SPECIFIED"
+    },
+    {
+      "source": "ENTITY:Kynurenic Acid",
+      "relationship": "ASSOCIATED_WITH",
+      "target": "ENTITY:Diabetic Kidney Disease",
+      "finding_type": "DISCRIMINATORY_METABOLITE",
+      "sample_compartment": "NOT_SPECIFIED"
+    },
+    {
+      "source": "ENTITY:Taurine",
+      "relationship": "ASSOCIATED_WITH",
+      "target": "ENTITY:Diabetic Kidney Disease",
+      "finding_type": "DIFFERENTIAL_LEVELS",
+      "sample_compartment": "PLASMA"
+    },
+    {
+      "source": "ENTITY:Tiglylglycine",
+      "relationship": "ASSOCIATED_WITH",
+      "target": "ENTITY:Diabetic Kidney Disease",
+      "finding_type": "INCREASING_CONCENTRATION_ACROSS_SUBGROUPS",
+      "sample_compartment": "SERUM"
+    }
+  ],
+  "causality_claimed": false,
+  "clinical_validation_claimed": false,
+  "source_verification_status": "SOURCE_CONTEXT_VERIFIED_PENDING_SCIENTIFIC_REVIEW",
+  "limitations": "Cross-sectional findings cannot establish causality. These metabolites are exploratory discriminatory findings, not clinically validated diagnostic biomarkers. Further longitudinal and targeted metabolomics studies are needed."
+}

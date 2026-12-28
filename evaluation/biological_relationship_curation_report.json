@@ -1,0 +1,36 @@
+{
+  "project": "Biomedical Literature Question Answering",
+  "domain": "Type 2 Diabetes Mellitus",
+  "source_evidence_id": "EV_0167",
+  "source_pmcid": "PMC2815699",
+  "curation_timestamp_utc": "2026-12-28T09:27:20.525365+00:00",
+  "source_graph": "data\\knowledge_graph\\biomedical_kg_with_entities.graphml",
+  "output_graph": "data\\knowledge_graph\\biomedical_kg_with_biological_relations.graphml",
+  "total_nodes": 22793,
+  "total_relationships": 23206,
+  "expressed_in_relationships": 3,
+  "curated_relationships": [
+    {
+      "source": "ENTITY:IGFBP2",
+      "relationship": "EXPRESSED_IN",
+      "target": "ENTITY:Adipose Tissue"
+    },
+    {
+      "source": "ENTITY:PPARG",
+      "relationship": "EXPRESSED_IN",
+      "target": "ENTITY:Adipose Tissue"
+    },
+    {
+      "source": "ENTITY:PPARG",
+      "relationship": "EXPRESSED_IN",
+      "target": "ENTITY:Liver"
+    }
+  ],
+  "biological_causality_claimed": false,
+  "scientific_validation_claimed": false,
+  "limitations": "Differential-expression findings do not establish that these genes cause T2DM. The source integrates datasets from human and animal models; findings must not be generalized as exclusively human.",
+  "source_reference_ids": [
+    "F2",
+    "S1"
+  ]
+}

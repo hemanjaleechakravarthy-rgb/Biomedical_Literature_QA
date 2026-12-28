@@ -1,145 +1,120 @@
+# Biomedical Literature Question Answering Using RAG and Knowledge Graphs
 
+An evidence-oriented biomedical literature question-answering research project focused on **Type 2 Diabetes Mellitus (T2DM)**.
 
-# Biomedical Literature QA
+The project combines document processing, dense retrieval, BM25, hybrid search, reranking, scientific evidence assessment and biomedical knowledge graph construction to support traceable literature-based answers.
 
+## Project Navigation
 
+| Section | Description |
+|---|---|
+| [Project Description](docs/PROJECT_DESCRIPTION.md) | Problem statement, objectives and architecture |
+| [Naive RAG](docs/NAIVE_RAG.md) | Baseline RAG architecture and implementation status |
+| [Advanced RAG](docs/ADVANCED_RAG.md) | Dense retrieval, BM25, RRF and reranking |
+| [Knowledge Graph](docs/KNOWLEDGE_GRAPH.md) | Entities, relationships and evidence provenance |
+| [Evaluation](docs/EVALUATION.md) | Retrieval and generation evaluation |
+| [How to Run](docs/HOW_TO_RUN.md) | Setup and execution instructions |
 
 ## Project Overview
 
-An AI-powered biomedical literature question-answering system using Retrieval-Augmented Generation (RAG), hybrid retrieval, reranking, and knowledge graphs.
-
-
-
-## Selected Biomedical Domain
-
+### Selected Biomedical Domain
 Type 2 Diabetes Mellitus (T2DM).
 
+### Problem Statement
+Biomedical researchers and postgraduate students need an efficient way to search scientific literature and identify relevant findings while maintaining traceable evidence and scientific context.
 
+### Objectives
+- Retrieve relevant biomedical literature.
+- Support evidence-grounded question answering.
+- Identify relationships among biomedical entities.
+- Preserve evidence provenance and source references.
+- Evaluate retrieval quality and answer-generation performance.
 
-## Problem
+## Current Implementation
 
-Biomedical researchers and postgraduate students need an efficient way to retrieve and understand evidence from scientific literature while maintaining traceable references.
+| Component | Current status |
+|---|---|
+| PMC biomedical corpus collection | Completed |
+| Article preprocessing | Completed |
+| Text chunking | Completed |
+| FAISS vector index | Built |
+| Dense retrieval | Implemented |
+| BM25 retrieval | Implemented |
+| Hybrid retrieval using RRF | Implemented |
+| Cross-encoder reranking | Implemented |
+| Scientific evidence review | In progress |
+| Biomedical knowledge graph | Built and validated for curated evidence |
+| Biological relationship curation | Initial relationships built and validated |
+| Answer generation | Implemented and experimentally evaluated |
+| Complete interactive QA application | Not yet implemented |
 
+## Corpus and Knowledge Graph
 
+- Biomedical articles: **500**
+- Text chunks: **21,885**
+- Scientific evidence records: **370**
+- Retrieval benchmark questions: **29**
+- Latest validated knowledge graph: **22,797 nodes and 23,210 relationships**
+- Curated biological relationships: **7**
 
-## Objectives
+The knowledge graph includes article, chunk, topic, evidence and entity nodes, with biological relationships carrying source and scientific qualification metadata.
 
-- Retrieve relevant biomedical research papers.
+## Architecture
 
-- Generate evidence-grounded answers.
+1. Biomedical article collection and preprocessing.
+2. Text chunking and embedding generation.
+3. FAISS-based dense retrieval.
+4. BM25 keyword retrieval.
+5. Hybrid retrieval using Reciprocal Rank Fusion.
+6. Cross-encoder reranking.
+7. Evidence-aware biomedical knowledge graph.
+8. Answer generation and evaluation.
 
-- Identify relationships among diseases, drugs, genes, and studies.
-
-- Provide traceable citations for generated answers.
-
-- Evaluate retrieval quality, factual consistency, and system performance.
-
-
-
-## Planned Architecture
-
-- Document ingestion and preprocessing
-
-- Biomedical embeddings
-
-- Hybrid retrieval (BM25 and dense retrieval)
-
-- Reciprocal Rank Fusion and reranking
-
-- Biomedical knowledge graph
-
-- Agentic retrieval and answer generation
-
-- Evaluation and observability
-
-
-
-## Project Structure
+## Repository Structure
 
 ```text
-
 Biomedical_Literature_QA/
-
 ├── config/
-
 ├── data/
-
 │   ├── raw/
-
-│   ├── processed/
-
-│   └── vector_db/
-
+│   └── knowledge_graph/
 ├── docs/
-
 ├── evaluation/
-
-├── logs/
-
-├── notebooks/
-
+├── scripts/
 ├── src/
-
-│   ├── embeddings/
-
 │   ├── generation/
-
-│   ├── ingestion/
-
 │   ├── knowledge_graph/
-
-│   ├── preprocessing/
-
 │   └── retrieval/
-
-└── tests/
-
+├── tests/
+├── .gitignore
+└── README.md
 ```
-
-
 
 ## Responsible Use
 
-This project is intended for biomedical research and education. It is not a medical diagnostic or individual treatment recommendation system.
-
-
+This project is intended for biomedical research and education. It is not a medical diagnostic system and does not provide individual treatment recommendations. Scientific associations must not be interpreted as causal relationships without appropriate evidence.
 
 ## Project Status
 
-Currently in the project charter, data-source and repository setup stage. Corpus collection and system implementation are pending.
+The biomedical corpus, retrieval components and initial evidence-aware knowledge graph have been developed. Answer generation has undergone experimental evaluation. Further work includes completing the interactive question-answering workflow, integrating graph-based retrieval and validating end-to-end responses.
 
-
-
-## Documentation
-
-- `docs/CHARTER.md` – Project charter
-
-- `docs/DATA.md` – Data sources and licensing policy
-
-
-
-## Team Members and Responsibilities
+## Team Responsibilities
 
 ### Member 1 – Retrieval Engineer (Project Lead)
-- PMC Open Access literature collection and article selection.
-- Article licence verification and documentation.
-- Corpus profiling and metadata management.
-- Document ingestion and preprocessing.
-- Biomedical embeddings and retrieval implementation.
-- BM25 and dense retrieval integration.
-- Retrieval performance evaluation.
+- Biomedical literature collection and licensing.
+- Corpus processing and metadata.
+- Embeddings and retrieval.
+- BM25 and hybrid search.
+- Retrieval evaluation.
 
 ### Member 2 – Agentic Engineer
-- Project charter and architecture planning.
-- Cost estimation and ADR documentation.
-- Repository structure and project configuration.
-- Knowledge graph design and implementation.
-- LangGraph agent workflow development.
-- Answer generation and evidence verification.
-- Agentic workflow evaluation.
+- Architecture and project planning.
+- Knowledge graph design and construction.
+- Evidence verification.
+- Answer generation.
+- Agentic workflow development.
 
 ### Joint Responsibilities
-- System integration and testing.
-- Overall performance evaluation.
-- Documentation and progress tracking.
-- Final demonstration and project presentation.
+- Integration and testing.
+- Performance evaluation.
+- Documentation and final demonstration.
