@@ -302988,7 +302988,7 @@
       <data key="d63">SCIENTIFICALLY_REVIEWED</data>
       <data key="d64">RETAIN_QA_CANDIDATE</data>
       <data key="d65">CANDIDATE_PENDING_QUESTION_AND_ANSWER_VALIDATION</data>
-      <data key="d66">SOURCE_CONTEXT_VERIFIED_PENDING_SCIENTIFIC_REVIEW</data>
+      <data key="d66">SOURCE_CONTEXT_VERIFIED</data>
       <data key="d67">MANUAL_ARTICLE_CONTEXT_REVIEW</data>
       <data key="d68">Differential-expression findings do not establish that these genes cause T2DM. The source integrates datasets from human and animal models; findings must not be generalized as exclusively human.</data>
       <data key="d69">False</data>
@@ -303007,7 +303007,7 @@
       <data key="d63">SCIENTIFICALLY_REVIEWED</data>
       <data key="d64">RETAIN_QA_CANDIDATE</data>
       <data key="d65">CANDIDATE_PENDING_QUESTION_AND_ANSWER_VALIDATION</data>
-      <data key="d66">SOURCE_CONTEXT_VERIFIED_PENDING_SCIENTIFIC_REVIEW</data>
+      <data key="d66">SOURCE_CONTEXT_VERIFIED</data>
       <data key="d67">MANUAL_ARTICLE_CONTEXT_REVIEW</data>
       <data key="d68">Differential-expression findings do not establish that these genes cause T2DM. The source integrates datasets from human and animal models; findings must not be generalized as exclusively human.</data>
       <data key="d69">False</data>
@@ -303026,7 +303026,7 @@
       <data key="d63">SCIENTIFICALLY_REVIEWED</data>
       <data key="d64">RETAIN_QA_CANDIDATE</data>
       <data key="d65">CANDIDATE_PENDING_QUESTION_AND_ANSWER_VALIDATION</data>
-      <data key="d66">SOURCE_CONTEXT_VERIFIED_PENDING_SCIENTIFIC_REVIEW</data>
+      <data key="d66">SOURCE_CONTEXT_VERIFIED</data>
       <data key="d67">MANUAL_ARTICLE_CONTEXT_REVIEW</data>
       <data key="d68">Differential-expression findings do not establish that these genes cause T2DM. The source integrates datasets from human and animal models; findings must not be generalized as exclusively human.</data>
       <data key="d69">False</data>
