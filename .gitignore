@@ -47,4 +47,13 @@ data/raw/metadata/*
 models/
 
 # Temporary inspection and local experiment files
-0
+# Local duplicate repository and corpus archive
+Biomedical_Literature_QA/
+T2DM_Biomedical_Corpus.zip
+
+# Graph and evidence backup files
+*.bak
+*.pre_*
+
+# Local Git configuration backups
+.gitignore.before_cleanup_backup

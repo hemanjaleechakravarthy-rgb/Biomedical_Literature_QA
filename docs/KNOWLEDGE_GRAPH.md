@@ -26,7 +26,7 @@ Entity extraction and graph construction components include:
 ## 4. Current Graph
 The validated graph version containing curated biological relationships has:
 - 22,797 nodes.
-- 23,210 relationships.
+- 23,211 relationships.
 
 The final EV0134 graph artefacts are:
 - `data/knowledge_graph/biomedical_kg_with_ev0134.graphml`

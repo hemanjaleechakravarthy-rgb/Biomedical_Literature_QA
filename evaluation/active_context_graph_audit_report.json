@@ -1,0 +1,135 @@
+{
+  "audit_name": "Active EV0167 Context Graph Audit",
+  "graph_path": "data\\knowledge_graph\\biomedical_kg_with_ev0134_ev0167_context.graphml",
+  "graph_statistics": {
+    "nodes": 22797,
+    "edges": 23211,
+    "node_types": {
+      "ARTICLE": 500,
+      "CHUNK": 21885,
+      "TOPIC": 8,
+      "EVIDENCE": 370,
+      "ENTITY": 34
+    },
+    "relationship_types": {
+      "HAS_CHUNK": 21885,
+      "HAS_EVIDENCE": 370,
+      "HAS_VERIFIED_SOURCE_CONTEXT": 1,
+      "SUPPORTED_BY": 370,
+      "BELONGS_TO_TOPIC": 370,
+      "MENTIONS": 208,
+      "EXPRESSED_IN": 3,
+      "ASSOCIATED_WITH": 4
+    }
+  },
+  "evidence_records": 370,
+  "graph_evidence_nodes": 370,
+  "review_status_counts": {
+    "PENDING_SCIENTIFIC_REVIEW": 352,
+    "SCIENTIFICALLY_REVIEWED": 15,
+    "REJECTED_AS_STANDALONE": 3
+  },
+  "source_status_counts": {
+    "SOURCE_CONTEXT_VERIFIED_PENDING_SCIENTIFIC_REVIEW": 352,
+    "SOURCE_CONTEXT_VERIFIED": 15,
+    "MISSING": 3
+  },
+  "checks": {
+    "evidence_record_count": {
+      "passed": true,
+      "details": {
+        "actual": 370,
+        "expected": 370
+      }
+    },
+    "graph_evidence_node_count": {
+      "passed": true,
+      "details": {
+        "graph": 370,
+        "records": 370
+      }
+    },
+    "evidence_id_sets_match": {
+      "passed": true,
+      "details": {
+        "missing_graph_ids": [],
+        "missing_record_ids": []
+      }
+    },
+    "evidence_metadata_consistency": {
+      "passed": true,
+      "details": {
+        "count": 0,
+        "examples": []
+      }
+    },
+    "source_chunk_nodes_exist": {
+      "passed": true,
+      "details": {
+        "count": 0,
+        "examples": []
+      }
+    },
+    "one_has_evidence_link_per_record": {
+      "passed": true,
+      "details": {
+        "count": 0,
+        "examples": []
+      }
+    },
+    "evidence_chunk_provenance": {
+      "passed": true,
+      "details": {
+        "count": 0,
+        "examples": []
+      }
+    },
+    "scientific_review_status_present": {
+      "passed": true,
+      "details": {
+        "counts": {
+          "PENDING_SCIENTIFIC_REVIEW": 352,
+          "SCIENTIFICALLY_REVIEWED": 15,
+          "REJECTED_AS_STANDALONE": 3
+        }
+      }
+    },
+    "source_verification_status_present_for_non_rejected_records": {
+      "passed": true,
+      "details": {
+        "missing_status_count": 3,
+        "missing_status_ids": [
+          "EV_0115",
+          "EV_0127",
+          "EV_0177"
+        ],
+        "invalid_missing_status_ids": [],
+        "source_status_counts": {
+          "SOURCE_CONTEXT_VERIFIED_PENDING_SCIENTIFIC_REVIEW": 352,
+          "SOURCE_CONTEXT_VERIFIED": 15,
+          "MISSING": 3
+        }
+      }
+    },
+    "EV_0214_corrected_provenance": {
+      "passed": true,
+      "details": {
+        "expected_chunk": "PMC10337633_chunk_0049",
+        "actual_chunk": "PMC10337633_chunk_0049"
+      }
+    },
+    "no_duplicate_relationship_signatures": {
+      "passed": true,
+      "details": {
+        "duplicate_count": 0
+      }
+    }
+  },
+  "errors": [],
+  "warnings": [
+    "Rejected records have missing source-verification statuses and explicitly unverified source context. Their original metadata was preserved."
+  ],
+  "error_count": 0,
+  "warning_count": 1,
+  "overall_status": "PASS"
+}
