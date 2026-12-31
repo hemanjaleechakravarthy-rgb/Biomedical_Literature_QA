@@ -1,0 +1,116 @@
+{
+    "evaluation_id": "DAY3_RERANKING_PILOT_Q001",
+    "evaluation_type": "single_query_provisional_human_relevance_assessment",
+    "judgment_status": "PROVISIONAL_FULL_CONTEXT_REVIEWED_SINGLE_REVIEWER",
+    "question": "What are the major mechanisms contributing to insulin resistance in type 2 diabetes?",
+    "top_k": 5,
+    "retrieval_k": 20,
+    "baseline": {
+        "method": "Hybrid dense + BM25 + RRF",
+        "ndcg_at_5": 0.4208033850082279,
+        "relevance_grades": [
+            1,
+            1,
+            1,
+            1,
+            2
+        ],
+        "highly_relevant_count": 1,
+        "partially_relevant_count": 4,
+        "irrelevant_count": 0,
+        "results": [
+            {
+                "rank": 1,
+                "chunk_id": "PMC11036452_chunk_0002",
+                "relevance": 1,
+                "rrf_score": 0.02967032967032967
+            },
+            {
+                "rank": 2,
+                "chunk_id": "PMC10253663_chunk_0004",
+                "relevance": 1,
+                "rrf_score": 0.028283227848101264
+            },
+            {
+                "rank": 3,
+                "chunk_id": "PMC12271766_chunk_0001",
+                "relevance": 1,
+                "rrf_score": 0.026655348047538198
+            },
+            {
+                "rank": 4,
+                "chunk_id": "PMC10253663_chunk_0010",
+                "relevance": 1,
+                "rrf_score": 0.025794938351719664
+            },
+            {
+                "rank": 5,
+                "chunk_id": "PMC5828177_chunk_0001",
+                "relevance": 2,
+                "rrf_score": 0.024593763724198508
+            }
+        ]
+    },
+    "reranked": {
+        "method": "Hybrid dense + BM25 + RRF + Cross-Encoder",
+        "ndcg_at_5": 0.7442890884191097,
+        "relevance_grades": [
+            2,
+            1,
+            1,
+            2,
+            2
+        ],
+        "highly_relevant_count": 3,
+        "partially_relevant_count": 2,
+        "irrelevant_count": 0,
+        "results": [
+            {
+                "rank": 1,
+                "chunk_id": "PMC11070180_chunk_0006",
+                "relevance": 2,
+                "reranker_score": 5.96405553817749,
+                "rrf_score": 0.014705882352941176
+            },
+            {
+                "rank": 2,
+                "chunk_id": "PMC11036452_chunk_0002",
+                "relevance": 1,
+                "reranker_score": 5.963700771331787,
+                "rrf_score": 0.02967032967032967
+            },
+            {
+                "rank": 3,
+                "chunk_id": "PMC11207159_chunk_0002",
+                "relevance": 1,
+                "reranker_score": 5.443568706512451,
+                "rrf_score": 0.015873015873015872
+            },
+            {
+                "rank": 4,
+                "chunk_id": "PMC10229743_chunk_0001",
+                "relevance": 2,
+                "reranker_score": 5.378289699554443,
+                "rrf_score": 0.023669467787114845
+            },
+            {
+                "rank": 5,
+                "chunk_id": "PMC10743679_chunk_0001",
+                "relevance": 2,
+                "reranker_score": 4.7305450439453125,
+                "rrf_score": 0.02325895875591616
+            }
+        ]
+    },
+    "comparison": {
+        "ndcg_at_5_difference": 0.3234857034108818,
+        "highly_relevant_count_difference": 2,
+        "interpretation": "Positive NDCG difference indicates improved ranking for this pilot query."
+    },
+    "limitations": [
+        "Single-query pilot evaluation only.",
+        "Relevance judgments are provisional and not independently validated.",
+        "All 20 candidate chunks were reviewed using their full available stored text by a single reviewer.",
+        "Results must not be generalized to the full evaluation dataset."
+    ]
+}

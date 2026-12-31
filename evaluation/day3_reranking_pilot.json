@@ -1,0 +1,113 @@
+{
+    "evaluation_id": "DAY3_RERANKING_PILOT_Q001",
+    "evaluation_type": "single_query_provisional_human_relevance_assessment",
+    "question": "What are the major mechanisms contributing to insulin resistance in type 2 diabetes?",
+    "relevance_scale": {
+        "2": "Highly relevant: directly explains an insulin resistance mechanism or pathway.",
+        "1": "Partially relevant: provides related context, risk factors, or indirect mechanisms.",
+        "0": "Not relevant: does not meaningfully address the question."
+    },
+    "judgment_status": "PROVISIONAL_FULL_CONTEXT_REVIEWED_SINGLE_REVIEWER",
+    "candidates": [
+        {
+            "rank": 1,
+            "chunk_id": "PMC11036452_chunk_0002",
+            "relevance": 1
+        },
+        {
+            "rank": 2,
+            "chunk_id": "PMC10253663_chunk_0004",
+            "relevance": 1
+        },
+        {
+            "rank": 3,
+            "chunk_id": "PMC12271766_chunk_0001",
+            "relevance": 1
+        },
+        {
+            "rank": 4,
+            "chunk_id": "PMC10253663_chunk_0010",
+            "relevance": 1
+        },
+        {
+            "rank": 5,
+            "chunk_id": "PMC5828177_chunk_0001",
+            "relevance": 2
+        },
+        {
+            "rank": 6,
+            "chunk_id": "PMC10229743_chunk_0001",
+            "relevance": 2
+        },
+        {
+            "rank": 7,
+            "chunk_id": "PMC4808876_chunk_0001",
+            "relevance": 2
+        },
+        {
+            "rank": 8,
+            "chunk_id": "PMC10743679_chunk_0001",
+            "relevance": 2
+        },
+        {
+            "rank": 9,
+            "chunk_id": "PMC8398612_chunk_0007",
+            "relevance": 1
+        },
+        {
+            "rank": 10,
+            "chunk_id": "PMC10405991_chunk_0004",
+            "relevance": 0
+        },
+        {
+            "rank": 11,
+            "chunk_id": "PMC7339977_chunk_0003",
+            "relevance": 2
+        },
+        {
+            "rank": 12,
+            "chunk_id": "PMC9922227_chunk_0001",
+            "relevance": 1
+        },
+        {
+            "rank": 13,
+            "chunk_id": "PMC11207159_chunk_0002",
+            "relevance": 1
+        },
+        {
+            "rank": 14,
+            "chunk_id": "PMC3593184_chunk_0001",
+            "relevance": 1
+        },
+        {
+            "rank": 15,
+            "chunk_id": "PMC8371345_chunk_0031",
+            "relevance": 0
+        },
+        {
+            "rank": 16,
+            "chunk_id": "PMC5804399_chunk_0001",
+            "relevance": 2
+        },
+        {
+            "rank": 17,
+            "chunk_id": "PMC8371345_chunk_0030",
+            "relevance": 0
+        },
+        {
+            "rank": 18,
+            "chunk_id": "PMC13467467_chunk_0044",
+            "relevance": 0
+        },
+        {
+            "rank": 19,
+            "chunk_id": "PMC11070180_chunk_0006",
+            "relevance": 2
+        },
+        {
+            "rank": 20,
+            "chunk_id": "PMC4728860_chunk_0008",
+            "relevance": 0
+        }
+    ]
+}
