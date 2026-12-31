@@ -1,5 +1,6 @@
 
 from src.retrieval.hybrid_search import HybridSearch
+from src.retrieval.reranker import BiomedicalReranker
 from src.generation.answer_generator import BiomedicalAnswerGenerator
 
 
@@ -10,11 +11,29 @@ def main():
     print(" Retrieval-Augmented Generation | Type 2 Diabetes Mellitus")
     print("=" * 65)
 
-    print("\nInitializing hybrid retrieval system...")
+    print("\nSelect retrieval mode:")
+    print("1. Hybrid RAG (Dense + BM25 + RRF)")
+    print("2. Reranked RAG (Hybrid + Cross-Encoder)")
+
+    mode = input("\nEnter choice (1 or 2): ").strip()
+
+    if mode not in {"1", "2"}:
+        print("Invalid selection. Please restart and select 1 or 2.")
+        return
+
+    retriever = None
 
     try:
-        retriever = HybridSearch()
-        print("Hybrid retrieval system loaded successfully.")
+        if mode == "1":
+            print("\nInitializing hybrid retrieval system...")
+            retriever = HybridSearch()
+            print("Hybrid retrieval system loaded successfully.")
+
+        else:
+            print("\nInitializing cross-encoder reranking system...")
+            retriever = BiomedicalReranker()
+            print("Hybrid retrieval + cross-encoder loaded successfully.")
+
     except Exception as error:
         print("\nERROR: Could not initialize retrieval.")
         print(error)
@@ -27,6 +46,7 @@ def main():
     try:
         generator = BiomedicalAnswerGenerator()
         print("Qwen answer generator loaded successfully.")
+
     except Exception as error:
         print("\nWARNING: Qwen could not be loaded.")
         print("The system will use its extractive evidence fallback.")
@@ -51,9 +71,17 @@ def main():
         try:
             print("\nSearching biomedical literature...")
 
-            results = retriever.search(
-                question,
-                top_k=5
+            if mode == "1":
+               results = retriever.search(
+                 question,
+                 top_k=20
+            )[:5]
+
+            else:
+               results = retriever.search(
+                 question,
+                 top_k=5,
+                 retrieval_k=20
             )
 
             if not results:
@@ -69,6 +97,13 @@ def main():
                 print("PMCID:", item.get("pmcid", "Not available"))
                 print("Chunk ID:", item.get("chunk_id", "Not available"))
                 print("RRF Score:", round(item.get("rrf_score", 0), 5))
+
+                if mode == "2":
+                    print(
+                        "Cross-Encoder Score:",
+                        round(item.get("reranker_score", 0), 5)
+                    )
+
                 print("Title:", item.get("title", "Not available"))
                 print("Passage:", item.get("text", "")[:700])
 
@@ -99,6 +134,7 @@ def main():
             print(answer)
 
             print("\nSOURCE CITATIONS:")
+
             if citations:
                 for citation in citations:
                     print("-", citation)
