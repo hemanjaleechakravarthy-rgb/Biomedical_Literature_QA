@@ -1,0 +1,48 @@
+DAY-2 AUTOMATED VALIDATION SUMMARY
+=============================================
+
+questions_total: 5
+questions_completed: 5
+retrieval_successes: 5
+citation_validation_passes: 4
+valid_abstentions: 1
+validation_failures: 0
+extractive_fallback_count: 5
+fallback_rate: 1.0
+average_total_latency_seconds: 46.075
+empty_evidence_test_passed: True
+overall_execution_passed: True
+
+Empty evidence test: True
+
+Individual question results:
+
+Question: What happens to pancreatic beta-cell function during the progression from insulin resistance to type 2 diabetes?
+Status: COMPLETED
+Method: EXTRACTIVE_FALLBACK
+Outcome: PASS
+Citation validation: True
+
+Question: What are the major mechanisms contributing to insulin resistance in type 2 diabetes?
+Status: COMPLETED
+Method: EXTRACTIVE_FALLBACK
+Outcome: PASS
+Citation validation: True
+
+Question: How does chronic inflammation contribute to type 2 diabetes?
+Status: COMPLETED
+Method: EXTRACTIVE_FALLBACK
+Outcome: PASS
+Citation validation: True
+
+Question: What role does the liver play in the development of type 2 diabetes?
+Status: COMPLETED
+Method: EXTRACTIVE_FALLBACK
+Outcome: VALID_ABSTENTION
+Citation validation: False
+
+Question: What biological mechanisms are associated with diabetic complications?
+Status: COMPLETED
+Method: EXTRACTIVE_FALLBACK
+Outcome: PASS
+Citation validation: True

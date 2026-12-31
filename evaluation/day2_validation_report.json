@@ -1,0 +1,138 @@
+{
+    "timestamp": "2026-12-31T12:36:50.232774",
+    "project": "Biomedical Literature Question Answering",
+    "tests": [
+        {
+            "question": "What happens to pancreatic beta-cell function during the progression from insulin resistance to type 2 diabetes?",
+            "status": "COMPLETED",
+            "validation_outcome": "PASS",
+            "retrieved_chunks": 5,
+            "retrieved_sources": [
+                "PMC11036452",
+                "PMC10248034",
+                "PMC7170456",
+                "PMC12808920"
+            ],
+            "answer": "Retrieved evidence relevant to the question indicates:\nconsequently, beta cells adapt to insulin resistance by secreting excessive amounts of insulin, which eventually results in the failure of β - cells. [PMC11036452]\nfailure of pancreatic β cells that are responsible for the production and secretion of insulin results in decreased cell number and impair insulin secretion. [PMC10248034]\nβ ‐ cell dysfunction may originate from different molecular pathways in cell physiology and changes in signaling on a complicated transmission network between structures of neighboring cells ( halban et al. [PMC12808920]",
+            "citations": [
+                "PMC11036452",
+                "PMC10248034",
+                "PMC12808920"
+            ],
+            "generation_method": "EXTRACTIVE_FALLBACK",
+            "citation_validation": true,
+            "retrieval_latency_seconds": 4.765,
+            "generation_latency_seconds": 38.005,
+            "total_latency_seconds": 42.77
+        },
+        {
+            "question": "What are the major mechanisms contributing to insulin resistance in type 2 diabetes?",
+            "status": "COMPLETED",
+            "validation_outcome": "PASS",
+            "retrieved_chunks": 5,
+            "retrieved_sources": [
+                "PMC11036452",
+                "PMC8398612",
+                "PMC10405991",
+                "PMC7339977",
+                "PMC12271766"
+            ],
+            "answer": "Retrieved evidence relevant to the question indicates:\nconsequently, beta cells adapt to insulin resistance by secreting excessive amounts of insulin, which eventually results in the failure of β - cells. [PMC11036452]\ndiabetes mellitus is a group of metabolic diseases characterized by hyperglycemia caused by abnormalities in insulin secretion, insulin action, or both. [PMC10405991]\ninsulin resistance usually precedes and contributes to the development of pancreatic beta cell malfunction and as such, the reversal of insulin resistance is important in t2dm prevention and treatment [PMC7339977]",
+            "citations": [
+                "PMC11036452",
+                "PMC10405991",
+                "PMC7339977"
+            ],
+            "generation_method": "EXTRACTIVE_FALLBACK",
+            "citation_validation": true,
+            "retrieval_latency_seconds": 2.137,
+            "generation_latency_seconds": 44.39,
+            "total_latency_seconds": 46.527
+        },
+        {
+            "question": "How does chronic inflammation contribute to type 2 diabetes?",
+            "status": "COMPLETED",
+            "validation_outcome": "PASS",
+            "retrieved_chunks": 5,
+            "retrieved_sources": [
+                "PMC5828177",
+                "PMC11772204",
+                "PMC4755180",
+                "PMC6413727",
+                "PMC10089620"
+            ],
+            "answer": "Retrieved evidence relevant to the question indicates:\ntype 2 diabetes has the characteristics of chronic hyperglycemia and dyslipidemia caused by insulin resistance of the peripheral tissues and impaired insulin secretion from the pancreas, which is difficult to cure. [PMC5828177]\nunderstanding these interactions offers insights into how immune dysregulation contributes to chronic inflammation and [PMC11772204]\nin obesity, the hypertrophy, hypoxia of fat cells, endoplasmic reticulum stress, lipids toxicity and many other factors can lead to adipocytokines dysfunction, increased vascular permeability, along with promoting immune cell infiltration into fat tissue, release of more inflammatory factors, and formation of a vicious circle of inflammatory reactions, leading to the persistence of chronic inflammatory states. [PMC6413727]",
+            "citations": [
+                "PMC5828177",
+                "PMC11772204",
+                "PMC6413727"
+            ],
+            "generation_method": "EXTRACTIVE_FALLBACK",
+            "citation_validation": true,
+            "retrieval_latency_seconds": 2.769,
+            "generation_latency_seconds": 46.027,
+            "total_latency_seconds": 48.796
+        },
+        {
+            "question": "What role does the liver play in the development of type 2 diabetes?",
+            "status": "COMPLETED",
+            "validation_outcome": "VALID_ABSTENTION",
+            "retrieved_chunks": 5,
+            "retrieved_sources": [
+                "PMC9557082",
+                "PMC4728860",
+                "PMC4808876",
+                "PMC6915239",
+                "PMC4983380"
+            ],
+            "answer": "The available biomedical literature evidence is insufficient to provide a reliable answer.",
+            "citations": [],
+            "generation_method": "EXTRACTIVE_FALLBACK",
+            "citation_validation": false,
+            "retrieval_latency_seconds": 1.283,
+            "generation_latency_seconds": 35.972,
+            "total_latency_seconds": 37.255
+        },
+        {
+            "question": "What biological mechanisms are associated with diabetic complications?",
+            "status": "COMPLETED",
+            "validation_outcome": "PASS",
+            "retrieved_chunks": 5,
+            "retrieved_sources": [
+                "PMC12105644",
+                "PMC8398612",
+                "PMC4728860",
+                "PMC10248034"
+            ],
+            "answer": "Retrieved evidence relevant to the question indicates:\n1 introduction the mechanisms underlying cognitive dysfunction in diabetes are associated not only with neurodegenerative changes related to insulin resistance and hyperglycemia but also with cerebrovascular events related to hypoglycemia, other cerebrovascular lesions including both macrovascular and microvascular changes ), neuroinflammation, and oxidative stress. [PMC12105644]\nhyperglycemia causes macrovascular and microvascular lesions, contributing to diabetic complications such as diabetic retinopathy, diabetic nephropathy, diabetic neuropathy, and diabetic cardiovascular disease. [PMC10248034]\nbiological mechanisms several biological mechanisms have been suggested to under [PMC4728860]",
+            "citations": [
+                "PMC12105644",
+                "PMC10248034",
+                "PMC4728860"
+            ],
+            "generation_method": "EXTRACTIVE_FALLBACK",
+            "citation_validation": true,
+            "retrieval_latency_seconds": 4.633,
+            "generation_latency_seconds": 50.396,
+            "total_latency_seconds": 55.029
+        }
+    ],
+    "summary": {
+        "questions_total": 5,
+        "questions_completed": 5,
+        "retrieval_successes": 5,
+        "citation_validation_passes": 4,
+        "valid_abstentions": 1,
+        "validation_failures": 0,
+        "extractive_fallback_count": 5,
+        "fallback_rate": 1.0,
+        "average_total_latency_seconds": 46.075,
+        "empty_evidence_test_passed": true,
+        "overall_execution_passed": true
+    },
+    "empty_evidence_test": {
+        "passed": true,
+        "answer": "The available biomedical literature evidence is insufficient to provide a reliable answer.",
+        "citations": []
+    }
+}

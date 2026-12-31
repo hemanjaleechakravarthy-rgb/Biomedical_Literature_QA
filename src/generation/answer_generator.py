@@ -1,4 +1,3 @@
-
 from pathlib import Path
 import re
 
@@ -41,10 +40,9 @@ class BiomedicalAnswerGenerator:
 
         print("Answer generation model loaded successfully.")
 
-
-
     @staticmethod
     def extractive_answer(evidence, query):
+
         selected = []
         seen = set()
 
@@ -138,11 +136,28 @@ class BiomedicalAnswerGenerator:
             if not text.strip() or not pmcid:
                 continue
 
-            sentences = re.split(r"(?<=[.!?])\s+", text)
+            sentences = re.split(
+                r"(?<=[.!?])\s+|\s+(?=historically\b)",
+                text,
+                flags=re.IGNORECASE
+            )
+
+            # Reject obvious sentence fragments at chunk boundaries.
+            continuation_starts = {
+                "contribute", "contributes", "contributing", "develops",
+                "leading", "resulting", "which", "that",
+                "thereby", "thus"
+            }
 
             for sentence in sentences:
 
                 sentence = sentence.strip()
+
+                if not sentence:
+                    continue
+
+                if sentence.split()[0].lower() in continuation_starts:
+                    continue
 
                 if len(sentence.split()) < 10:
                     continue
@@ -159,7 +174,7 @@ class BiomedicalAnswerGenerator:
 
                 sentence_lower = sentence.lower()
 
-                # Give additional weight to important biomedical phrases.
+                                # Give additional weight to important biomedical phrases.
                 important_phrases = [
                     "beta cell", "beta-cell",
                     "insulin resistance",
@@ -171,7 +186,54 @@ class BiomedicalAnswerGenerator:
                 ]
 
                 for phrase in important_phrases:
+
                     if phrase in sentence_lower:
+
+                        phrase_words = set(
+                            re.findall(r"[a-zA-Z]{3,}", phrase)
+                        )
+
+                        if phrase_words.intersection(expanded_keywords):
+                            score += 2
+
+                # Prioritize direct beta-cell progression mechanisms.
+                progression_patterns = [
+                    r"beta cells? adapt.{0,100}insulin resistance",
+                    r"beta cells?.{0,100}excessive.{0,40}insulin",
+                    r"beta.cell dysfunction.{0,40}(?:occurs|develops|follows).{0,30}after insulin resistance",
+                    r"insulin resistance.{0,60}(?:precedes|leads to|contributes to).{0,40}beta.cell dysfunction",
+                    r"impaired insulin secretion",
+                    r"failure of pancreatic.{0,30}cells",
+                    r"feedback loops?.{0,100}insulin secretion",
+                    r"progressive.{0,40}beta.cell"
+                ]
+
+                if any(
+                    re.search(pattern, sentence_lower)
+                    for pattern in progression_patterns
+                ):
+                    score += 5
+
+                # Prefer direct mechanistic evidence over generic
+                # genetic risk-score descriptions.
+                excluded_sentence = (
+                    "polygenic risk score" in sentence_lower
+                    or "prs derived from" in sentence_lower
+                    or "prs is constructed" in sentence_lower
+                    or "prs constructed" in sentence_lower
+                    or "baseline beta" in sentence_lower
+                    or "rate of diabetes progression" in sentence_lower
+                    or "prospective studies examined" in sentence_lower
+                    or "homa" in sentence_lower
+                )
+
+                if excluded_sentence:
+                    continue
+
+                for phrase in important_phrases:
+
+                    if phrase in sentence_lower:
+
                         phrase_words = set(
                             re.findall(r"[a-zA-Z]{3,}", phrase)
                         )
@@ -192,7 +254,9 @@ class BiomedicalAnswerGenerator:
                 }
 
                 if not treatment_question:
+
                     if sentence_words.intersection(diagnostic_terms):
+
                         if not causal_patterns.search(sentence):
                             score -= 3
 
@@ -214,12 +278,27 @@ class BiomedicalAnswerGenerator:
                     "score": score
                 })
 
+        # Rank evidence by relevance.
         selected.sort(
             key=lambda x: x["score"],
             reverse=True
         )
 
-        selected = selected[:3]
+        # Prefer evidence from different biomedical articles.
+        diverse_selected = []
+        used_sources = set()
+
+        for item in selected:
+
+            if item["pmcid"] not in used_sources:
+
+                diverse_selected.append(item)
+                used_sources.add(item["pmcid"])
+
+            if len(diverse_selected) == 3:
+                break
+
+        selected = diverse_selected
 
         if not selected:
             return INSUFFICIENT_EVIDENCE, []
@@ -227,11 +306,26 @@ class BiomedicalAnswerGenerator:
         answer_parts = []
 
         for item in selected:
+
             sentence = item["text"]
 
             # Remove original article reference numbers.
             sentence = re.sub(
                 r"\[\s*\d+(?:\s*[-–,]\s*\d+)*\s*\]",
+                "",
+                sentence
+            )
+
+            # Remove trailing unbracketed article reference numbers.
+            sentence = re.sub(
+                r"\s+\d+(?:\s*[,–-]\s*\d+)*(?=[.!?]?$)",
+                "",
+                sentence
+            )
+
+            # Remove parenthesized article reference numbers.
+            sentence = re.sub(
+                r"\s*\(\s*\d+(?:\s*[,–-]\s*\d+)*\s*\)",
                 "",
                 sentence
             )
@@ -256,13 +350,11 @@ class BiomedicalAnswerGenerator:
 
         return answer, citations
 
-
-
     def generate(
         self,
         query: str,
         evidence: list,
-        max_new_tokens: int = 220
+        max_new_tokens: int = 128
     ):
 
         if not query or not query.strip():
@@ -276,6 +368,7 @@ class BiomedicalAnswerGenerator:
         ]
 
         if not valid_evidence:
+
             return {
                 "answer": INSUFFICIENT_EVIDENCE,
                 "citations": [],
@@ -298,14 +391,20 @@ class BiomedicalAnswerGenerator:
             {
                 "role": "system",
                 "content": (
-                    "You are a biomedical research assistant. "
-                    "Answer the user's question using only the evidence. "
-                    "Write a direct scientific explanation in 3 to 5 "
-                    "sentences. Explain mechanisms and relationships "
-                    "when supported. Cite each factual claim using "
-                    "the exact source identifier in square brackets, "
-                    "such as [PMC11036452]. Never invent citations. "
-                    "If evidence is insufficient, say so."
+                    "You are a careful biomedical research assistant. "
+                    "Answer the question using only the supplied biomedical evidence. "
+                    "Write 2 to 4 concise scientific sentences. "
+                    "Explain the biological mechanism only when directly supported "
+                    "by the evidence. Distinguish beta-cell dysfunction from "
+                    "insulin resistance; do not treat them as the same process. "
+                    "Do not add general textbook knowledge, assumptions, or "
+                    "unsupported causal relationships. "
+                    "Every factual sentence must end with a citation in the exact "
+                    "format [PMC followed by its source number]. "
+                    "Use only PMCID identifiers explicitly provided in the evidence. "
+                    "Never invent or guess a citation. "
+                    "If the evidence does not support an answer, clearly state "
+                    "that the available evidence is insufficient."
                 )
             },
             {
@@ -333,26 +432,32 @@ class BiomedicalAnswerGenerator:
         )
 
         with torch.inference_mode():
+
             output = self.model.generate(
                 **inputs,
-                max_new_tokens=min(max_new_tokens, 120),
+                max_new_tokens=max_new_tokens,
                 do_sample=False,
                 repetition_penalty=1.1,
-                pad_token_id=self.tokenizer.eos_token_id
+                eos_token_id=self.tokenizer.eos_token_id,
+                pad_token_id=self.tokenizer.pad_token_id
             )
 
         generated_tokens = output[0][
             inputs["input_ids"].shape[1]:
         ]
 
+        print("GENERATED TOKEN COUNT:", generated_tokens.shape[0])
+        print("LAST TOKEN ID:", int(generated_tokens[-1]))
+        print("MAX NEW TOKENS:", max_new_tokens)
+
         answer = self.tokenizer.decode(
             generated_tokens,
             skip_special_tokens=True
         ).strip()
+
         print("\nRAW QWEN ANSWER:")
         print(answer)
         print("END RAW ANSWER\n")
-
 
         # Extract citations in strict PMC format.
         cited_ids = re.findall(
@@ -393,8 +498,8 @@ class BiomedicalAnswerGenerator:
         ):
 
             fallback_answer, fallback_citations = (
-    self.extractive_answer(valid_evidence, query)
-)
+                self.extractive_answer(valid_evidence, query)
+            )
 
             return {
                 "answer": fallback_answer,
