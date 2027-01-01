@@ -1,0 +1,57 @@
+{
+  "evaluation_name": "Day-7 Knowledge Graph Validation and Demonstration",
+  "project": "Biomedical Literature Question Answering",
+  "graph_file": "data/knowledge_graph/biomedical_kg_with_ev0134_ev0167_context.graphml",
+  "graph_summary": {
+    "nodes": 22797,
+    "edges": 23211,
+    "node_types": {
+      "ARTICLE": 500,
+      "CHUNK": 21885,
+      "TOPIC": 8,
+      "EVIDENCE": 370,
+      "ENTITY": 34
+    },
+    "relationship_types": {
+      "HAS_CHUNK": 21885,
+      "HAS_EVIDENCE": 370,
+      "HAS_VERIFIED_SOURCE_CONTEXT": 1,
+      "SUPPORTED_BY": 370,
+      "BELONGS_TO_TOPIC": 370,
+      "MENTIONS": 208,
+      "EXPRESSED_IN": 3,
+      "ASSOCIATED_WITH": 4
+    }
+  },
+  "audit_summary": {
+    "status": "PASS",
+    "checks_passed": 11,
+    "total_checks": 11,
+    "errors": 0,
+    "warnings": 1,
+    "warning_details": [
+      "Rejected records have missing source-verification statuses and explicitly unverified source context. Their original metadata was preserved."
+    ],
+    "review_status_counts": {
+      "PENDING_SCIENTIFIC_REVIEW": 352,
+      "SCIENTIFICALLY_REVIEWED": 15,
+      "REJECTED_AS_STANDALONE": 3
+    },
+    "source_status_counts": {
+      "SOURCE_CONTEXT_VERIFIED_PENDING_SCIENTIFIC_REVIEW": 352,
+      "SOURCE_CONTEXT_VERIFIED": 15,
+      "MISSING": 3
+    }
+  },
+  "demonstrated_evidence": [
+    "EV_0167: PMC2815699; original chunk PMC2815699_chunk_0025; verified replacement context PMC2815699_chunk_0027; gene-expression relationships for IGFBP2 and PPARG.",
+    "EV_0134: PMC10294783; original chunk PMC10294783_chunk_0025; exploratory metabolite associations with Diabetic Kidney Disease."
+  ],
+  "limitations": [
+    "EXPRESSED_IN records differential expression and does not establish causality.",
+    "ASSOCIATED_WITH records exploratory cross-sectional associations and does not establish causality or clinical diagnostic validity.",
+    "EV_0134 source verification is pending scientific review.",
+    "The Knowledge Graph is a separately implemented component and is not yet integrated into the RAG answer-generation pipeline.",
+    "One intentional audit warning remains for rejected evidence records with unverified source context."
+  ]
+}

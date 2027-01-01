@@ -1,0 +1,74 @@
+{
+    "evaluation_name": "Biomedical Literature QA Generation Pilot",
+    "evaluation_date_utc": "2027-01-01T09:48:13.275404+00:00",
+    "question_count": 3,
+    "generation_method_counts": {
+        "EXTRACTIVE_FALLBACK": 3
+    },
+    "records": [
+        {
+            "question_id": "GEN_Q001",
+            "question": "What causes beta-cell dysfunction in type 2 diabetes?",
+            "retrieved_chunks": 5,
+            "retrieved_sources": [
+                "PMC11036452",
+                "PMC6312530",
+                "PMC8168466",
+                "PMC7460550"
+            ],
+            "answer": "Retrieved evidence relevant to the question indicates:\nbeta cell dysfunction, impaired insulin secretion, and increased insulin resistance cause the chronic dysregulation of the hyperglycemia state and are critical in pathophysiological determinants of the disease ’ s progression and pathogenesis. [PMC7460550]\nconsequently, beta cells adapt to insulin resistance by secreting excessive amounts of insulin, which eventually results in the failure of β - cells. [PMC11036452]\nchronic stress conditions may induce the activation of adaptation processes that exceed the normal phenotypic flexibility, leading to progressive inflexibility 3 and beta - cell dysfunction, followed by elevated fasting glucose ( ifg ) and / or impaired glucose tolerance ( igt ). [PMC6312530]",
+            "citations": [
+                "PMC7460550",
+                "PMC11036452",
+                "PMC6312530"
+            ],
+            "unsupported_citations": [],
+            "generation_method": "EXTRACTIVE_FALLBACK",
+            "answer_word_count": 108,
+            "latency_seconds": 79.943
+        },
+        {
+            "question_id": "GEN_Q002",
+            "question": "How does insulin resistance contribute to type 2 diabetes?",
+            "retrieved_chunks": 5,
+            "retrieved_sources": [
+                "PMC11920264",
+                "PMC11070180",
+                "PMC11036452",
+                "PMC11207159",
+                "PMC5828177"
+            ],
+            "answer": "Retrieved evidence relevant to the question indicates:\ntype 2 diabetes has the characteristics of chronic hyperglycemia and dyslipidemia caused by insulin resistance of the peripheral tissues and impaired insulin secretion from the pancreas, which is difficult to cure. [PMC5828177]\na higher adiposity might induce chronic inflammation and signal pathways triggering, in turn, other metabolic disturbances. [PMC11207159]\nkey contributors include obesity as a major risk factor, physical inactivity, sedentary lifestyles that can contribute to insulin resistance, and diet, particularly high consumption of sugary foods, refined carbohydrates, and saturated fats, which may increase the risk. [PMC11920264]",
+            "citations": [
+                "PMC5828177",
+                "PMC11207159",
+                "PMC11920264"
+            ],
+            "unsupported_citations": [],
+            "generation_method": "EXTRACTIVE_FALLBACK",
+            "answer_word_count": 94,
+            "latency_seconds": 48.273
+        },
+        {
+            "question_id": "GEN_Q003",
+            "question": "What role does inflammation play in type 2 diabetes?",
+            "retrieved_chunks": 5,
+            "retrieved_sources": [
+                "PMC4728860",
+                "PMC4755180",
+                "PMC12105644",
+                "PMC5105292",
+                "PMC5828177"
+            ],
+            "answer": "Retrieved evidence relevant to the question indicates:\ntype 2 diabetes has the characteristics of chronic hyperglycemia and dyslipidemia caused by insulin resistance of the peripheral tissues and impaired insulin secretion from the pancreas, which is difficult to cure. [PMC5828177]\nthe inflammatory pathway is likely to involve endothelial dysfunction and oxidative stress, and markers of these processes have been related to depression and are known risk markers for type 2 diabetes. [PMC4728860]",
+            "citations": [
+                "PMC5828177",
+                "PMC4728860"
+            ],
+            "unsupported_citations": [],
+            "generation_method": "EXTRACTIVE_FALLBACK",
+            "answer_word_count": 71,
+            "latency_seconds": 55.186
+        }
+    ]
+}

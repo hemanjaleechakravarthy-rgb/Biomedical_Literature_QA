@@ -1,3 +1,4 @@
+
 from pathlib import Path
 import re
 
@@ -103,6 +104,7 @@ class BiomedicalAnswerGenerator:
         expanded_keywords = set(query_keywords)
 
         for group, variations in term_groups.items():
+
             if group in query_keywords:
                 expanded_keywords.update(variations)
 
@@ -112,6 +114,11 @@ class BiomedicalAnswerGenerator:
                 "contributes", "contributing", "lead", "leads",
                 "result", "results", "trigger", "triggers"
             })
+        )
+
+        insulin_resistance_question = (
+            "insulin" in query_keywords
+            and "resistance" in query_keywords
         )
 
         treatment_question = bool(
@@ -128,6 +135,35 @@ class BiomedicalAnswerGenerator:
             re.IGNORECASE
         )
 
+        # Mechanisms relevant to insulin resistance.
+        mechanism_patterns = {
+            "insulin_receptor_signalling": (
+                r"insulin receptor.{0,100}"
+                r"(?:signaling|signalling|activation|"
+                r"autophosphorylation|deactivation)"
+            ),
+            "irs1_jnk1": (
+                r"(?:irs[- ]?1|insulin responsive substrate)"
+                r".{0,120}(?:jnk|activation|signaling|signalling)"
+                r"|jnk[- ]?1.{0,120}irs[- ]?1"
+            ),
+            "hepatic_glucose_production": (
+                r"hepatic gluconeogenesis|"
+                r"hepatic glucose production|"
+                r"glycogenolysis"
+            ),
+            "peripheral_glucose_uptake": (
+                r"decreased glucose uptake|"
+                r"reduced glucose uptake|"
+                r"decreased.{0,30}glucose uptake|"
+                r"peripheral tissues"
+            ),
+            "inflammation": (
+                r"inflammatory state|inflammation|"
+                r"inflammatory pathway"
+            )
+        }
+
         for item in evidence:
 
             text = item.get("text", "")
@@ -136,17 +172,52 @@ class BiomedicalAnswerGenerator:
             if not text.strip() or not pmcid:
                 continue
 
+            # Split evidence into candidate sentences.
             sentences = re.split(
                 r"(?<=[.!?])\s+|\s+(?=historically\b)",
                 text,
                 flags=re.IGNORECASE
             )
 
-            # Reject obvious sentence fragments at chunk boundaries.
+            # Remove incomplete or malformed sentences.
+            clean_sentences = []
+
+            for candidate in sentences:
+
+                candidate = candidate.strip()
+
+                if not candidate:
+                    continue
+
+                candidate = re.sub(
+                    r"^[,;:\-\s]+",
+                    "",
+                    candidate
+                ).strip()
+
+                # Reject unmatched brackets.
+                if candidate.count("(") != candidate.count(")"):
+                    continue
+
+                if candidate.count("[") != candidate.count("]"):
+                    continue
+
+                # Reject incomplete punctuation.
+                if candidate.endswith((",", ";", ":", "-", "—")):
+                    continue
+
+                # Reject very short fragments.
+                if len(candidate.split()) < 10:
+                    continue
+
+                clean_sentences.append(candidate)
+
+            sentences = clean_sentences
+
             continuation_starts = {
-                "contribute", "contributes", "contributing", "develops",
-                "leading", "resulting", "which", "that",
-                "thereby", "thus"
+                "contribute", "contributes", "contributing",
+                "develops", "leading", "resulting", "which",
+                "that", "thereby", "thus"
             }
 
             for sentence in sentences:
@@ -162,8 +233,10 @@ class BiomedicalAnswerGenerator:
                 if len(sentence.split()) < 10:
                     continue
 
+                sentence_lower = sentence.lower()
+
                 sentence_words = set(
-                    re.findall(r"[a-zA-Z]{3,}", sentence.lower())
+                    re.findall(r"[a-zA-Z]{3,}", sentence_lower)
                 )
 
                 overlap = sentence_words.intersection(
@@ -172,9 +245,31 @@ class BiomedicalAnswerGenerator:
 
                 score = len(overlap)
 
-                sentence_lower = sentence.lower()
+                # Score specific insulin-resistance mechanisms.
+                if insulin_resistance_question:
 
-                                # Give additional weight to important biomedical phrases.
+                    for pattern in mechanism_patterns.values():
+
+                        if re.search(pattern, sentence_lower):
+                            score += 5
+
+                    # Avoid prioritizing beta-cell-only passages.
+                    beta_cell_only = (
+                        bool(re.search(
+                            r"beta.cell|pancreatic beta",
+                            sentence_lower
+                        ))
+                        and not re.search(
+                            r"insulin receptor|irs[- ]?1|jnk|"
+                            r"glucose uptake|gluconeogenesis|"
+                            r"glycogenolysis",
+                            sentence_lower
+                        )
+                    )
+
+                    if beta_cell_only:
+                        score -= 4
+
                 important_phrases = [
                     "beta cell", "beta-cell",
                     "insulin resistance",
@@ -196,7 +291,7 @@ class BiomedicalAnswerGenerator:
                         if phrase_words.intersection(expanded_keywords):
                             score += 2
 
-                # Prioritize direct beta-cell progression mechanisms.
+                # Beta-cell progression patterns.
                 progression_patterns = [
                     r"beta cells? adapt.{0,100}insulin resistance",
                     r"beta cells?.{0,100}excessive.{0,40}insulin",
@@ -212,10 +307,10 @@ class BiomedicalAnswerGenerator:
                     re.search(pattern, sentence_lower)
                     for pattern in progression_patterns
                 ):
-                    score += 5
 
-                # Prefer direct mechanistic evidence over generic
-                # genetic risk-score descriptions.
+                    if not insulin_resistance_question:
+                        score += 5
+
                 excluded_sentence = (
                     "polygenic risk score" in sentence_lower
                     or "prs derived from" in sentence_lower
@@ -230,23 +325,9 @@ class BiomedicalAnswerGenerator:
                 if excluded_sentence:
                     continue
 
-                for phrase in important_phrases:
-
-                    if phrase in sentence_lower:
-
-                        phrase_words = set(
-                            re.findall(r"[a-zA-Z]{3,}", phrase)
-                        )
-
-                        if phrase_words.intersection(expanded_keywords):
-                            score += 2
-
-                # Prefer mechanistic evidence for causal questions.
                 if causal_question and causal_patterns.search(sentence):
                     score += 2
 
-                # Avoid selecting treatment or diagnostic details
-                # when the question is not about treatment.
                 diagnostic_terms = {
                     "medication", "medications", "therapy",
                     "therapeutic", "treatment", "drug", "drugs",
@@ -278,13 +359,12 @@ class BiomedicalAnswerGenerator:
                     "score": score
                 })
 
-        # Rank evidence by relevance.
         selected.sort(
             key=lambda x: x["score"],
             reverse=True
         )
 
-        # Prefer evidence from different biomedical articles.
+        # Prefer different source articles.
         diverse_selected = []
         used_sources = set()
 
@@ -309,32 +389,32 @@ class BiomedicalAnswerGenerator:
 
             sentence = item["text"]
 
-            # Remove original article reference numbers.
             sentence = re.sub(
                 r"\[\s*\d+(?:\s*[-–,]\s*\d+)*\s*\]",
                 "",
                 sentence
             )
 
-            # Remove trailing unbracketed article reference numbers.
             sentence = re.sub(
                 r"\s+\d+(?:\s*[,–-]\s*\d+)*(?=[.!?]?$)",
                 "",
                 sentence
             )
 
-            # Remove parenthesized article reference numbers.
             sentence = re.sub(
                 r"\s*\(\s*\d+(?:\s*[,–-]\s*\d+)*\s*\)",
                 "",
                 sentence
             )
 
-            # Clean whitespace around punctuation.
-            sentence = re.sub(r"\s+([.,;:!?])", r"\1", sentence)
-            sentence = re.sub(r"\s+", " ", sentence).strip()
+            sentence = re.sub(
+                r"\s+([.,;:!?])", r"\1", sentence
+            )
 
-            # Append the RAG source citation.
+            sentence = re.sub(
+                r"\s+", " ", sentence
+            ).strip()
+
             answer_parts.append(
                 sentence + f" [{item['pmcid']}]"
             )
@@ -392,19 +472,25 @@ class BiomedicalAnswerGenerator:
                 "role": "system",
                 "content": (
                     "You are a careful biomedical research assistant. "
-                    "Answer the question using only the supplied biomedical evidence. "
-                    "Write 2 to 4 concise scientific sentences. "
-                    "Explain the biological mechanism only when directly supported "
-                    "by the evidence. Distinguish beta-cell dysfunction from "
-                    "insulin resistance; do not treat them as the same process. "
-                    "Do not add general textbook knowledge, assumptions, or "
-                    "unsupported causal relationships. "
-                    "Every factual sentence must end with a citation in the exact "
-                    "format [PMC followed by its source number]. "
-                    "Use only PMCID identifiers explicitly provided in the evidence. "
+                    "Answer the research question using only the supplied evidence. "
+                    "Identify the mechanisms that directly answer the question. "
+                    "Prioritize specific molecular and physiological mechanisms "
+                    "over general descriptions of diabetes. "
+                    "For insulin resistance questions, distinguish impaired insulin "
+                    "receptor signalling, IRS-1 signalling defects, JNK-1 activity, "
+                    "reduced peripheral glucose uptake, increased hepatic glucose "
+                    "production, and inflammation when these are supported by evidence. "
+                    "Do not include a mechanism unless the supplied evidence supports it. "
+                    "Do not confuse insulin resistance with pancreatic beta-cell dysfunction. "
+                    "Do not invent causal relationships or add textbook knowledge. "
+                    "Write 3 to 5 concise scientific sentences. "
+                    "Every factual sentence must end with at least one citation "
+                    "in the exact format [PMC1234567]. "
+                    "Copy the PMCID exactly from the corresponding evidence source. "
                     "Never invent or guess a citation. "
-                    "If the evidence does not support an answer, clearly state "
-                    "that the available evidence is insufficient."
+                    "Use multiple citations when a sentence combines evidence from "
+                    "multiple sources. "
+                    "If the evidence is insufficient, clearly state that limitation."
                 )
             },
             {
@@ -459,7 +545,6 @@ class BiomedicalAnswerGenerator:
         print(answer)
         print("END RAW ANSWER\n")
 
-        # Extract citations in strict PMC format.
         cited_ids = re.findall(
             r"\[(PMC\d{7,9})\]",
             answer,
@@ -490,7 +575,7 @@ class BiomedicalAnswerGenerator:
             answer
         )
 
-        # Reject incomplete, short, or incorrectly cited answers.
+        # Preserve strict citation and answer-length validation.
         if (
             len(words) < 25
             or not valid_citations

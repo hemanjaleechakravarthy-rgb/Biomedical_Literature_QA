@@ -1,0 +1,137 @@
+{
+  "evaluation_name": "Day-6 Consolidated RAG Evaluation",
+  "project": "Biomedical Literature Question Answering",
+  "domain": "Type 2 Diabetes Mellitus",
+  "retrieval_benchmark": {
+    "corpus_chunks": 21885,
+    "questions_in_dataset": 29,
+    "questions_evaluated": 29,
+    "questions_skipped": 0,
+    "retrieval_candidate_k": 20,
+    "rrf_constant": 60,
+    "metrics": {
+      "Dense": {
+        "Recall@5": 0.6379310344827587,
+        "Recall@10": 0.6724137931034483,
+        "MRR": 0.4155751955954796,
+        "nDCG@5": 0.44613857793644585,
+        "nDCG@10": 0.4598561228056099
+      },
+      "BM25": {
+        "Recall@5": 0.6206896551724138,
+        "Recall@10": 0.6724137931034483,
+        "MRR": 0.4751175548589342,
+        "nDCG@5": 0.4777191411334197,
+        "nDCG@10": 0.4972834927763658
+      },
+      "Hybrid": {
+        "Recall@5": 0.6551724137931034,
+        "Recall@10": 0.7586206896551724,
+        "MRR": 0.5010959347166244,
+        "nDCG@5": 0.5050118368325605,
+        "nDCG@10": 0.5406007066450714
+      },
+      "Hybrid_Reranker": {
+        "Recall@5": 0.6896551724137931,
+        "Recall@10": 0.7672413793103449,
+        "MRR": 0.553658267020336,
+        "nDCG@5": 0.55873907598545,
+        "nDCG@10": 0.588100129562237
+      }
+    },
+    "elapsed_seconds": 52.92
+  },
+  "day2_pipeline_validation": {
+    "questions_total": 5,
+    "questions_completed": 5,
+    "retrieval_successes": 5,
+    "citation_validation_passes": 4,
+    "valid_abstentions": 1,
+    "validation_failures": 0,
+    "extractive_fallback_count": 5,
+    "fallback_rate": 1.0,
+    "average_total_latency_seconds": 46.075,
+    "empty_evidence_test_passed": true,
+    "overall_execution_passed": true
+  },
+  "day5_generation_evaluation": {
+    "question_count": 3,
+    "generation_method_counts": {
+      "EXTRACTIVE_FALLBACK": 3
+    },
+    "average_latency_seconds": 61.13,
+    "records": [
+      {
+        "question_id": "GEN_Q001",
+        "question": "What causes beta-cell dysfunction in type 2 diabetes?",
+        "retrieved_chunks": 5,
+        "retrieved_sources": [
+          "PMC11036452",
+          "PMC6312530",
+          "PMC8168466",
+          "PMC7460550"
+        ],
+        "answer": "Retrieved evidence relevant to the question indicates:\nbeta cell dysfunction, impaired insulin secretion, and increased insulin resistance cause the chronic dysregulation of the hyperglycemia state and are critical in pathophysiological determinants of the disease ’ s progression and pathogenesis. [PMC7460550]\nconsequently, beta cells adapt to insulin resistance by secreting excessive amounts of insulin, which eventually results in the failure of β - cells. [PMC11036452]\nchronic stress conditions may induce the activation of adaptation processes that exceed the normal phenotypic flexibility, leading to progressive inflexibility 3 and beta - cell dysfunction, followed by elevated fasting glucose ( ifg ) and / or impaired glucose tolerance ( igt ). [PMC6312530]",
+        "citations": [
+          "PMC7460550",
+          "PMC11036452",
+          "PMC6312530"
+        ],
+        "unsupported_citations": [],
+        "generation_method": "EXTRACTIVE_FALLBACK",
+        "answer_word_count": 108,
+        "latency_seconds": 79.943
+      },
+      {
+        "question_id": "GEN_Q002",
+        "question": "How does insulin resistance contribute to type 2 diabetes?",
+        "retrieved_chunks": 5,
+        "retrieved_sources": [
+          "PMC11920264",
+          "PMC11070180",
+          "PMC11036452",
+          "PMC11207159",
+          "PMC5828177"
+        ],
+        "answer": "Retrieved evidence relevant to the question indicates:\ntype 2 diabetes has the characteristics of chronic hyperglycemia and dyslipidemia caused by insulin resistance of the peripheral tissues and impaired insulin secretion from the pancreas, which is difficult to cure. [PMC5828177]\na higher adiposity might induce chronic inflammation and signal pathways triggering, in turn, other metabolic disturbances. [PMC11207159]\nkey contributors include obesity as a major risk factor, physical inactivity, sedentary lifestyles that can contribute to insulin resistance, and diet, particularly high consumption of sugary foods, refined carbohydrates, and saturated fats, which may increase the risk. [PMC11920264]",
+        "citations": [
+          "PMC5828177",
+          "PMC11207159",
+          "PMC11920264"
+        ],
+        "unsupported_citations": [],
+        "generation_method": "EXTRACTIVE_FALLBACK",
+        "answer_word_count": 94,
+        "latency_seconds": 48.273
+      },
+      {
+        "question_id": "GEN_Q003",
+        "question": "What role does inflammation play in type 2 diabetes?",
+        "retrieved_chunks": 5,
+        "retrieved_sources": [
+          "PMC4728860",
+          "PMC4755180",
+          "PMC12105644",
+          "PMC5105292",
+          "PMC5828177"
+        ],
+        "answer": "Retrieved evidence relevant to the question indicates:\ntype 2 diabetes has the characteristics of chronic hyperglycemia and dyslipidemia caused by insulin resistance of the peripheral tissues and impaired insulin secretion from the pancreas, which is difficult to cure. [PMC5828177]\nthe inflammatory pathway is likely to involve endothelial dysfunction and oxidative stress, and markers of these processes have been related to depression and are known risk markers for type 2 diabetes. [PMC4728860]",
+        "citations": [
+          "PMC5828177",
+          "PMC4728860"
+        ],
+        "unsupported_citations": [],
+        "generation_method": "EXTRACTIVE_FALLBACK",
+        "answer_word_count": 71,
+        "latency_seconds": 55.186
+      }
+    ]
+  },
+  "limitations": [
+    "Citation validation checks citation consistency, not scientific support.",
+    "All recorded Day-2 and Day-5 generation tests used extractive fallback.",
+    "The Qwen-generated answers were not accepted by the current validation pipeline.",
+    "Retrieval metrics depend on the relevance labels in the evaluation dataset.",
+    "The results do not establish clinical or scientific correctness."
+  ]
+}

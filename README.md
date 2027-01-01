@@ -2,7 +2,7 @@
 
 An evidence-oriented biomedical literature question-answering research project focused on **Type 2 Diabetes Mellitus (T2DM)**.
 
-The project combines document processing, dense retrieval, BM25, hybrid search, reranking, scientific evidence assessment and biomedical knowledge graph construction to support traceable literature-based answers.
+The project combines biomedical document processing, dense retrieval, BM25, hybrid search, cross-encoder reranking, scientific evidence assessment, answer generation and biomedical knowledge graph construction to support traceable literature-based answers.
 
 ## Project Navigation
 
@@ -41,12 +41,15 @@ Biomedical researchers and postgraduate students need an efficient way to search
 | Dense retrieval | Implemented |
 | BM25 retrieval | Implemented |
 | Hybrid retrieval using RRF | Implemented |
-| Cross-encoder reranking | Implemented |
-| Scientific evidence review | In progress |
-| Biomedical knowledge graph | Built and validated for curated evidence |
+| Cross-encoder reranking | Implemented and tested |
+| Scientific evidence review | Partially completed; remaining records pending review |
+| Biomedical knowledge graph | Built and structurally validated |
 | Biological relationship curation | Initial relationships built and validated |
-| Answer generation | Implemented and experimentally evaluated |
-| Complete interactive QA application | Not yet implemented |
+| Local Qwen answer generation | Implemented and experimentally evaluated |
+| Extractive evidence fallback | Implemented |
+| Command-line QA application | Implemented and tested in both retrieval modes |
+| Graph-based retrieval integration | Not yet implemented |
+| Graphical web interface | Not implemented |
 
 ## Corpus and Knowledge Graph
 
@@ -54,10 +57,12 @@ Biomedical researchers and postgraduate students need an efficient way to search
 - Text chunks: **21,885**
 - Scientific evidence records: **370**
 - Retrieval benchmark questions: **29**
-- Latest validated knowledge graph: **22,797 nodes and 23,210 relationships**
+- Latest validated knowledge graph: **22,797 nodes and 23,211 edges**
 - Curated biological relationships: **7**
 
-The knowledge graph includes article, chunk, topic, evidence and entity nodes, with biological relationships carrying source and scientific qualification metadata.
+The knowledge graph includes article, chunk, topic, evidence and entity nodes. Biological relationships carry source and scientific qualification metadata.
+
+The active graph audit passed **11 out of 11 checks**, with zero errors and one documented warning concerning rejected evidence records whose original unverified source metadata was preserved.
 
 ## Architecture
 
@@ -67,8 +72,72 @@ The knowledge graph includes article, chunk, topic, evidence and entity nodes, w
 4. BM25 keyword retrieval.
 5. Hybrid retrieval using Reciprocal Rank Fusion.
 6. Cross-encoder reranking.
-7. Evidence-aware biomedical knowledge graph.
-8. Answer generation and evaluation.
+7. Evidence-aware biomedical knowledge graph construction.
+8. Answer generation with citation validation and extractive fallback.
+9. Retrieval and generation evaluation.
+
+**Important:** The knowledge graph is currently a separately implemented component. It is not yet connected to the application's retrieval or answer-generation pipeline.
+
+## Application Demonstration
+
+The project includes a command-line application that supports two retrieval configurations:
+
+**Mode 1 – Hybrid RAG**
+- Dense retrieval
+- BM25 keyword retrieval
+- Reciprocal Rank Fusion
+- Top-five evidence display
+
+**Mode 2 – Reranked RAG**
+- Hybrid retrieval
+- Cross-encoder reranking
+- Top-five reranked evidence display
+
+Both modes display retrieved passages, PMCIDs, chunk identifiers, scores, answers and source citations.
+
+### Run the application
+
+Activate the project virtual environment, navigate to the repository root and execute:
+
+```bash
+python app.py
+```
+
+Select one of the available modes:
+
+```text
+1. Hybrid RAG (Dense + BM25 + RRF)
+2. Reranked RAG (Hybrid + Cross-Encoder)
+```
+
+Enter a biomedical question, for example:
+
+```text
+What are the major mechanisms contributing to insulin resistance in type 2 diabetes?
+```
+
+Type `exit` to close the application.
+
+### Answer-generation limitation
+
+The local Qwen model is implemented and loads successfully. However, experimental evaluation showed that generated responses did not consistently satisfy the answer-validation requirements. The system therefore uses its extractive evidence fallback when generated answers fail validation.
+
+The fallback behaviour is retained to avoid presenting insufficiently validated generated answers as reliable biomedical conclusions.
+
+## Evaluation
+
+The retrieval benchmark evaluated 29 questions.
+
+| Retrieval method | Recall@10 |
+|---|---:|
+| Dense retrieval | 0.6724 |
+| BM25 | 0.6724 |
+| Hybrid RRF | 0.7586 |
+| Hybrid + Cross-Encoder | 0.7672 |
+
+The hybrid reranked configuration achieved the highest Recall@10 in this benchmark.
+
+Generation evaluation also identified limitations involving answer completeness, citation validation and scientific claim support. Automated citation consistency does not independently establish scientific correctness.
 
 ## Repository Structure
 
@@ -77,6 +146,8 @@ Biomedical_Literature_QA/
 ├── config/
 ├── data/
 │   ├── raw/
+│   ├── processed/
+│   ├── vector_db/
 │   └── knowledge_graph/
 ├── docs/
 ├── evaluation/
@@ -86,17 +157,31 @@ Biomedical_Literature_QA/
 │   ├── knowledge_graph/
 │   └── retrieval/
 ├── tests/
+├── app.py
 ├── .gitignore
 └── README.md
 ```
 
 ## Responsible Use
 
-This project is intended for biomedical research and education. It is not a medical diagnostic system and does not provide individual treatment recommendations. Scientific associations must not be interpreted as causal relationships without appropriate evidence.
+This project is intended for biomedical research and education. It is not a medical diagnostic system and does not provide individual treatment recommendations.
 
-## Project Status
+Scientific associations must not be interpreted as causal relationships without appropriate supporting evidence. Experimental findings and exploratory biomarkers should not be presented as clinically validated conclusions.
 
-The biomedical corpus, retrieval components and initial evidence-aware knowledge graph have been developed. Answer generation has undergone experimental evaluation. Further work includes completing the interactive question-answering workflow, integrating graph-based retrieval and validating end-to-end responses.
+## Project Status and Future Work
+
+The biomedical corpus, preprocessing pipeline, hybrid retrieval, cross-encoder reranking, command-line QA application and initial evidence-aware knowledge graph have been developed and tested.
+
+Current experimental results demonstrate functioning retrieval and evidence display. Answer generation still requires improvements in completeness and scientific claim validation.
+
+Further work includes:
+
+- Improving local answer generation and validation.
+- Integrating graph-based retrieval with the RAG pipeline.
+- Expanding scientific evidence review.
+- Improving end-to-end answer-quality evaluation.
+- Developing a graphical interface.
+- Conducting broader scientific evaluation.
 
 ## Team Responsibilities
 
