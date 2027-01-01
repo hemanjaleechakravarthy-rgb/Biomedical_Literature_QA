@@ -1,32 +1,64 @@
 # Evaluation
 
 ## 1. Overview
-The project evaluates retrieval quality, knowledge-graph construction, and a limited answer-generation pilot. Each evaluation measures a different component and should be interpreted separately.
+
+The project evaluates retrieval quality, knowledge-graph construction and validation, and a limited answer-generation pilot.
+
+Each evaluation measures a different component and should be interpreted separately.
 
 ## 2. Retrieval Evaluation
-The current retrieval benchmark contains 29 questions.
 
-Reported Recall@10:
+The retrieval benchmark contains 29 questions evaluated against 21,885 corpus chunks.
 
-| Method | Recall@10 |
-|---|---:|
-| Dense retrieval | 0.6724 |
-| BM25 retrieval | 0.6724 |
-| RRF hybrid retrieval | 0.7586 |
-| Hybrid + cross-encoder reranking | 0.7672 |
+| Method | Recall@10 | nDCG@10 |
+|---|---:|---:|
+| Dense retrieval | 0.6724 | 0.4599 |
+| BM25 retrieval | 0.6724 | 0.4973 |
+| Hybrid RRF retrieval | 0.7586 | 0.5406 |
+| Hybrid + Cross-Encoder Reranking | 0.7672 | 0.5881 |
 
-The hybrid approaches achieved higher Recall@10 than either individual retrieval method on this benchmark.
+Hybrid retrieval improved Recall@10 over the individual dense and BM25 approaches.
+
+Cross-encoder reranking further improved Recall@10 and nDCG@10 on this benchmark.
+
+The results indicate improved retrieval and ranking performance for the evaluated questions. They do not establish general performance across all biomedical literature.
 
 Detailed reports:
+
 - `evaluation/retrieval_benchmark_results.json`
 - `evaluation/retrieval_benchmark_per_question.csv`
+- `evaluation/day6_consolidated_evaluation.json`
 
-## 3. Knowledge-Graph Evaluation
-The validated graph contains 22,797 nodes and 23,210 relationships.
+## 3. Knowledge Graph Evaluation
 
-Graph validation checks structural consistency between exported graph representations and verifies selected curated biological relationships.
+The current graph contains:
+
+- 22,797 nodes.
+- 23,211 relationships.
+- 500 article nodes.
+- 21,885 chunk nodes.
+- 370 evidence nodes.
+- 34 entity nodes.
+- 8 topic nodes.
+
+The active graph audit passed all 11 structural checks, with zero errors and one warning.
+
+The warning concerns three rejected evidence records with missing source-verification statuses and explicitly unverified source context. Their original metadata was preserved.
+
+Evidence review status:
+
+- 352 pending scientific review.
+- 15 scientifically reviewed.
+- 3 rejected as standalone evidence.
+
+Graph metadata enrichment is integrated into the RAG application's retrieval display through exact chunk-ID matching.
+
+However, graph-enriched metadata is not currently passed to the answer generator. The system therefore does not yet perform graph-guided answer generation or graph-based reasoning.
 
 Relevant reports:
+
+- `evaluation/day7_knowledge_graph_report.json`
+- `evaluation/active_context_graph_audit_report.json`
 - `evaluation/knowledge_graph_build_report.json`
 - `evaluation/entity_extraction_report.json`
 - `evaluation/entity_graph_build_report.json`
@@ -36,23 +68,42 @@ Relevant reports:
 Structural validation does not establish that every extracted entity or relationship is scientifically correct.
 
 ## 4. Generation Pilot
-A limited generation pilot was conducted on three questions.
 
-The current pilot reported:
-- Extractive fallback usage: 100%.
-- Average latency: approximately 66 seconds.
+A limited generation evaluation was conducted on three questions.
 
-This indicates that the generation pipeline still requires improvement. These pilot results should not be presented as evidence of a reliable, fully functioning generative QA system.
+Reported results:
+
+- Questions evaluated: 3.
+- Extractive fallback usage: 3/3 (100%).
+- Average latency: approximately 61.13 seconds.
+- Unsupported citation IDs detected: 0.
+
+All three evaluated answers used the extractive fallback. The Qwen-generated outputs were not accepted by the current validation pipeline.
+
+Zero unsupported citation IDs indicates citation consistency, not scientific correctness or full evidence support.
+
+These results should not be presented as evidence of a reliable, fully functioning generative QA system.
 
 Report:
-`evaluation/generation_pilot_results.json`
+
+`evaluation/day5_generation_evaluation.json`
 
 ## 5. Evaluation Limitations
-- The retrieval benchmark is limited in size and scope.
-- Results depend on the selected corpus and benchmark questions.
-- Graph validation is not equivalent to expert validation of all biomedical facts.
-- The generation pilot is small and relied on extractive fallback.
+
+- The retrieval benchmark is limited to 29 questions.
+- Results depend on the selected corpus and benchmark relevance labels.
+- Graph validation checks structural consistency, not the scientific validity of every relationship.
+- Most evidence records remain pending scientific review.
+- The generation pilot is small and relies entirely on extractive fallback.
+- Graph metadata enrichment does not currently influence answer generation.
 - No clinical validation or medical decision-making capability is claimed.
 
 ## 6. Conclusion
-The current evaluation provides evidence of improved retrieval performance from hybrid retrieval and reranking on the project's benchmark. Knowledge-graph construction has also been validated structurally. Answer generation remains an experimental component requiring further development and evaluation.
+
+The evaluation demonstrates improved retrieval performance from hybrid retrieval and cross-encoder reranking on the project's benchmark.
+
+Knowledge-graph construction has passed its structural audit, and supplementary graph metadata enrichment is integrated into the retrieval application.
+
+Answer generation remains experimental because the current validation pipeline relies on extractive fallback rather than accepted Qwen-generated answers.
+
+Further scientific evidence review, generation improvements and broader evaluation are required.
