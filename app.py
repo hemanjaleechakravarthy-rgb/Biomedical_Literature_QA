@@ -38,6 +38,16 @@ def display_graph_enrichment(results):
                     "  Source Verification:",
                     evidence.get("source_verification_status")
                 )
+                print(
+                    "  Evidence Status:",
+                    evidence.get("evidence_status")
+                )
+                print(
+                    "  Trusted for Generation:",
+                    "YES" if evidence in graph_data.get(
+                        "trusted_evidence_records", []
+                    ) else "NO"
+                )
 
         else:
             print("  No matching graph evidence found.")
