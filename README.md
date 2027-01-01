@@ -48,7 +48,8 @@ Biomedical researchers and postgraduate students need an efficient way to search
 | Local Qwen answer generation | Implemented and experimentally evaluated |
 | Extractive evidence fallback | Implemented |
 | Command-line QA application | Implemented and tested in both retrieval modes |
-| Graph-based retrieval integration | Not yet implemented |
+| Knowledge Graph metadata enrichment | Implemented in retrieval-result display |
+| Graph-guided answer generation | Not implemented |
 | Graphical web interface | Not implemented |
 
 ## Corpus and Knowledge Graph
@@ -72,11 +73,12 @@ The active graph audit passed **11 out of 11 checks**, with zero errors and one 
 4. BM25 keyword retrieval.
 5. Hybrid retrieval using Reciprocal Rank Fusion.
 6. Cross-encoder reranking.
-7. Evidence-aware biomedical knowledge graph construction.
-8. Answer generation with citation validation and extractive fallback.
-9. Retrieval and generation evaluation.
+7. Knowledge Graph enrichment using exact chunk-ID matching.
+8. Display of supplementary graph evidence metadata and topics.
+9. Answer generation using original retrieved passages, citation validation and extractive fallback.
+10. Retrieval and generation evaluation.
 
-**Important:** The knowledge graph is currently a separately implemented component. It is not yet connected to the application's retrieval or answer-generation pipeline.
+**Important:** The Knowledge Graph is integrated with the application's retrieval-result display. Matching graph metadata is attached to retrieved chunks using exact `chunk_id` values. However, graph metadata is not independently passed to the answer generator. The generator continues to use the original retrieved passages. Therefore, this implementation does not yet perform graph-guided answer generation or graph-based reasoning.
 
 ## Application Demonstration
 
@@ -87,13 +89,15 @@ The project includes a command-line application that supports two retrieval conf
 - BM25 keyword retrieval
 - Reciprocal Rank Fusion
 - Top-five evidence display
+- Knowledge Graph metadata enrichment
 
 **Mode 2 – Reranked RAG**
 - Hybrid retrieval
 - Cross-encoder reranking
 - Top-five reranked evidence display
+- Knowledge Graph metadata enrichment
 
-Both modes display retrieved passages, PMCIDs, chunk identifiers, scores, answers and source citations.
+Both modes display retrieved passages, PMCIDs, chunk identifiers, scores, supplementary graph evidence metadata and topics, answers and source citations.
 
 ### Run the application
 
@@ -139,6 +143,8 @@ The hybrid reranked configuration achieved the highest Recall@10 in this benchma
 
 Generation evaluation also identified limitations involving answer completeness, citation validation and scientific claim support. Automated citation consistency does not independently establish scientific correctness.
 
+For detailed results and limitations, see [Evaluation](docs/EVALUATION.md).
+
 ## Repository Structure
 
 ```text
@@ -172,16 +178,15 @@ Scientific associations must not be interpreted as causal relationships without 
 
 The biomedical corpus, preprocessing pipeline, hybrid retrieval, cross-encoder reranking, command-line QA application and initial evidence-aware knowledge graph have been developed and tested.
 
-Current experimental results demonstrate functioning retrieval and evidence display. Answer generation still requires improvements in completeness and scientific claim validation.
+Knowledge Graph metadata enrichment is integrated into the retrieval-result display. Current experimental results demonstrate functioning retrieval and supplementary evidence display. Answer generation still requires improvements in completeness and scientific claim validation.
 
 Further work includes:
 
 - Improving local answer generation and validation.
-- Integrating graph-based retrieval with the RAG pipeline.
-- Expanding scientific evidence review.
-- Improving end-to-end answer-quality evaluation.
-- Developing a graphical interface.
-- Conducting broader scientific evaluation.
+- Developing deeper graph-based retrieval and graph-guided reasoning.
+- Expanding scientific evidence review and source verification.
+- Improving answer completeness and scientific claim validation.
+- Developing a graphical user interface.
 
 ## Team Responsibilities
 
