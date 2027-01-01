@@ -434,7 +434,7 @@ class BiomedicalAnswerGenerator:
         self,
         query: str,
         evidence: list,
-        max_new_tokens: int = 128
+        max_new_tokens: int = 256
     ):
 
         if not query or not query.strip():
@@ -484,8 +484,13 @@ class BiomedicalAnswerGenerator:
                     "Do not confuse insulin resistance with pancreatic beta-cell dysfunction. "
                     "Do not invent causal relationships or add textbook knowledge. "
                     "Write 3 to 5 concise scientific sentences. "
-                    "Every factual sentence must end with at least one citation "
+                    "Every factual sentence MUST end with a citation "
                     "in the exact format [PMC1234567]. "
+                    "Use only PMCIDs explicitly listed in the supplied evidence. "
+                    "Place the citation immediately after each factual sentence. "
+                    "Never omit citations, invent citations, or use uncited claims. "
+                    "Do not produce headings, numbered lists, or markdown formatting. "
+                    "Finish the answer within the available token budget. "
                     "Copy the PMCID exactly from the corresponding evidence source. "
                     "Never invent or guess a citation. "
                     "Use multiple citations when a sentence combines evidence from "
@@ -575,12 +580,22 @@ class BiomedicalAnswerGenerator:
             answer
         )
 
+        # Record validation failures without weakening safety checks.
+        validation_failures = []
+
+        if len(words) < 25:
+            validation_failures.append("ANSWER_TOO_SHORT")
+
+        if not valid_citations:
+            validation_failures.append("NO_VALID_RETRIEVED_CITATION")
+
+        if unsupported_citations:
+            validation_failures.append("UNSUPPORTED_CITATION")
+
+        print("VALIDATION FAILURES:", validation_failures)
+
         # Preserve strict citation and answer-length validation.
-        if (
-            len(words) < 25
-            or not valid_citations
-            or unsupported_citations
-        ):
+        if validation_failures:
 
             fallback_answer, fallback_citations = (
                 self.extractive_answer(valid_evidence, query)
@@ -591,6 +606,7 @@ class BiomedicalAnswerGenerator:
                 "citations": fallback_citations,
                 "available_sources": available_sources,
                 "unsupported_citations": unsupported_citations,
+                "validation_failures": validation_failures,
                 "generation_method": "EXTRACTIVE_FALLBACK"
             }
 
@@ -599,5 +615,6 @@ class BiomedicalAnswerGenerator:
             "citations": valid_citations,
             "available_sources": available_sources,
             "unsupported_citations": [],
+            "validation_failures": [],
             "generation_method": "QWEN_GENERATION"
         }

@@ -69,22 +69,28 @@ Structural validation does not establish that every extracted entity or relation
 
 ## 4. Generation Pilot
 
-A limited generation evaluation was conducted on three questions.
+A limited generation evaluation was conducted on three questions using the local Qwen2.5-0.5B-Instruct model with strict citation validation and extractive fallback.
 
 Reported results:
 
 - Questions evaluated: 3.
 - Extractive fallback usage: 3/3 (100%).
-- Average latency: approximately 61.13 seconds.
-- Unsupported citation IDs detected: 0.
+- Average end-to-end latency: 62.792 seconds.
+- Structural checks passed: 3/3.
+- Questions with automated warnings: 0.
+- Unsupported citation IDs in final fallback answers: 0.
 
-All three evaluated answers used the extractive fallback. The Qwen-generated outputs were not accepted by the current validation pipeline.
+Evidence sentence counts were 3, 3 and 2 across the three questions, respectively. All three final answers passed the automated structural checks.
 
-Zero unsupported citation IDs indicates citation consistency, not scientific correctness or full evidence support.
+However, none of the Qwen-generated outputs supplied an acceptable retrieved-source citation. Consequently, all three final answers were produced using the extractive fallback. The structural checks establish basic answer and citation consistency, not scientific correctness or complete evidence support.
 
 These results should not be presented as evidence of a reliable, fully functioning generative QA system.
 
-Report:
+Latest report:
+
+`evaluation/generation_pilot_results.json`
+
+Earlier pilot report:
 
 `evaluation/day5_generation_evaluation.json`
 
